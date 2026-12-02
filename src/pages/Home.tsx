@@ -8,7 +8,7 @@ import { PROJECTS } from '../data/projects';
 import { Brain, Database, Sparkles, Cpu, Code2, Terminal, Layers, Network, Server } from 'lucide-react';
 
 export const Home: React.FC = () => {
-  const [filter, setFilter] = useState<'all' | 'ai-data' | 'software-engineering'>('all');
+  const [filter, setFilter] = useState<'all' | 'ai-data' | 'software-engineering'>('ai-data');
 
   const filteredProjects = filter === 'all' 
     ? PROJECTS 
@@ -18,112 +18,91 @@ export const Home: React.FC = () => {
   const softwareCount = PROJECTS.filter(p => p.category === 'software-engineering').length;
 
   const AREAS = [
-    { title: "Software Engineering", desc: "Clean architecture, modular C/C++, object-oriented design & robust software systems." },
-    { title: "Artificial Intelligence", desc: "LLM agents, autonomous state graphs, vector search & retrieval-augmented generation." },
-    { title: "Computer Vision", desc: "Real-time keyframe processing, face embeddings, detection models & vector search pipelines." },
-    { title: "Backend Development", desc: "High-throughput APIs, RESTful services, microservices & secure cloud data synchronization." },
-    { title: "Systems Programming", desc: "Graphics engines, memory alignment, raycasting, process execution & signal handling." },
-    { title: "Algorithms & Complexity", desc: "Data structure optimizations, sorting algorithm benchmarks & dynamic space/time efficiency." },
-    { title: "Networking & Sockets", desc: "RFC-compliant socket servers, non-blocking I/O multiplexing & real-time WebSockets." },
-    { title: "Intelligent Applications", desc: "Cross-platform applications combining AI workflows, state management & fluid UX." }
+    { title: "Machine Learning", desc: "Classification, model evaluation, graph neural networks and PyTorch." },
+    { title: "Generative AI & NLP", desc: "Mistral AI, LangGraph, LangChain and text classification." },
+    { title: "Computer Vision", desc: "MediaPipe, OpenCV and real-time video analysis." },
+    { title: "Data Engineering", desc: "Hadoop, HDFS, YARN, MapReduce and Spark." }
   ];
 
   return (
     <div className="w-full bg-[#F8F9FA] dark:bg-[#050505] text-[#0F0F12] dark:text-white transition-colors duration-300">
       <SEO
-        title="Noureddine Tahadout | Software Developer & Creative Designer"
-        description="Official portfolio of Noureddine Tahadout, a software developer and creative designer from Morocco. Explore his projects, skills, experience, and creative work."
+        title="Noureddine Tahadout | AI & Data Engineering"
+        description="AI and data engineering portfolio of Noureddine Tahadout, Master's student seeking a PFE internship in 2027."
         canonical="https://noureddinetahadout.vercel.app"
       />
 
       {/* 1. CINEMATIC HERO */}
       <Hero />
 
-      {/* 2. ABOUT NOUREDDINE TAHADOUT & ACADEMIC PARCOURS */}
-      <section id="about" className="relative w-full bg-white dark:bg-[#0A0A0A] py-20 sm:py-24 lg:py-32 border-t border-black/10 dark:border-white/10 px-6 sm:px-10 lg:px-16 overflow-hidden">
-        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-red-600 to-transparent opacity-60" />
-        <div className="max-w-7xl mx-auto space-y-20 relative z-10">
-          {/* Top Biography Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-6 space-y-6">
+      {/* 4. SELECTED PROJECTS GRID SECTION */}
+      <section id="work" className="scroll-mt-24 relative w-full bg-[#F8F9FA] dark:bg-[#050505] py-20 sm:py-24 lg:py-32 border-t border-black/10 dark:border-white/10 px-6 sm:px-10 lg:px-16">
+        <div className="max-w-7xl mx-auto space-y-12 sm:space-y-16">
+          {/* Header & Filter Controls */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 border-b border-black/10 dark:border-white/10 pb-8">
+            <div className="space-y-3">
               <div className="flex items-center gap-3">
-                <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-red-600" />
                 <span className="font-montserrat font-extrabold text-xs sm:text-sm text-red-700 dark:text-red-500 tracking-[0.25em] uppercase">
-                  BIOGRAPHY &amp; PROFILE
+                  PORTFOLIO ARCHIVE
                 </span>
               </div>
               <h2 className="font-montserrat font-black text-3xl sm:text-4xl lg:text-5xl uppercase tracking-tight text-[#0F0F12] dark:text-white">
-                ABOUT NOUREDDINE TAHADOUT
+                FEATURED PROJECTS
               </h2>
-              <p className="font-montserrat text-base sm:text-lg text-neutral-800 dark:text-white/80 leading-relaxed">
-                I am <span className="text-black dark:text-white font-bold">Noureddine Tahadout</span>, a software developer and creative designer from Morocco specializing in high-performance software systems, intelligent AI applications, and modern web/mobile technologies.
-              </p>
-              <p className="font-montserrat text-sm sm:text-base text-neutral-600 dark:text-white/60 leading-relaxed">
-                With extensive experience across low-level C/C++ memory mechanics, real-time socket networking, computer vision, and machine learning pipelines, I treat software engineering and design as a cohesive craft—where technical performance, architectural clarity, and visual elegance are non-negotiable.
+              <p className="font-montserrat text-sm text-neutral-600 dark:text-white/60 max-w-xl">
+                Explore selected AI and data projects, or browse my software engineering work.
               </p>
             </div>
 
-            <div className="lg:col-span-6 bg-[#F8F9FA] dark:bg-[#050505] border border-black/10 dark:border-white/12 p-8 sm:p-10 border-l-4 border-l-red-600 space-y-6 shadow-md">
-              <h3 className="font-montserrat font-extrabold text-xs text-red-700 dark:text-red-400 tracking-widest uppercase">
-                ENGINEERING PROFILE
-              </h3>
-              <div className="grid grid-cols-2 gap-6 text-xs font-montserrat">
-                <div>
-                  <div className="text-neutral-500 dark:text-white/40 uppercase font-semibold">FULL NAME</div>
-                  <div className="text-[#0F0F12] dark:text-white font-bold mt-1">Noureddine Tahadout</div>
-                </div>
-                <div>
-                  <div className="text-neutral-500 dark:text-white/40 uppercase font-semibold">ROLE</div>
-                  <div className="text-[#0F0F12] dark:text-white font-bold mt-1">Software Developer &amp; Creative Designer</div>
-                </div>
-                <div>
-                  <div className="text-neutral-500 dark:text-white/40 uppercase font-semibold">LOCATION</div>
-                  <div className="text-[#0F0F12] dark:text-white font-bold mt-1">Morocco</div>
-                </div>
-                <div>
-                  <div className="text-neutral-500 dark:text-white/40 uppercase font-semibold">LANGUAGES &amp; STACK</div>
-                  <div className="text-[#0F0F12] dark:text-white font-bold mt-1">C, C++, Python, TypeScript, React</div>
-                </div>
-              </div>
+            {/* Filter Buttons */}
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setFilter('all')}
+                className={`font-montserrat font-semibold text-xs tracking-widest uppercase px-5 py-3 border transition-all cursor-pointer ${
+                  filter === 'all'
+                    ? 'bg-red-900 border-red-500 text-white shadow-md'
+                    : 'bg-white dark:bg-[#0A0A0A] border-black/10 dark:border-white/12 text-neutral-700 dark:text-white/60 hover:text-black dark:hover:text-white hover:border-black/30 dark:hover:border-white/30'
+                }`}
+              >
+                ALL ({PROJECTS.length})
+              </button>
 
-              <div className="pt-4 border-t border-black/10 dark:border-white/10 flex items-center justify-between text-xs font-mono text-neutral-500 dark:text-white/50">
-                <span>IDENTITY: NOUREDDINE TAHADOUT</span>
-                <span>STATUS: ACTIVE</span>
-              </div>
+              <button
+                type="button"
+                onClick={() => setFilter('ai-data')}
+                className={`font-montserrat font-semibold text-xs tracking-widest uppercase px-5 py-3 border transition-all cursor-pointer ${
+                  filter === 'ai-data'
+                    ? 'bg-red-900 border-red-500 text-white shadow-md'
+                    : 'bg-white dark:bg-[#0A0A0A] border-black/10 dark:border-white/12 text-neutral-700 dark:text-white/60 hover:text-black dark:hover:text-white hover:border-black/30 dark:hover:border-white/30'
+                }`}
+              >
+                AI &amp; DATA ({aiDataCount})
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setFilter('software-engineering')}
+                className={`font-montserrat font-semibold text-xs tracking-widest uppercase px-5 py-3 border transition-all cursor-pointer ${
+                  filter === 'software-engineering'
+                    ? 'bg-red-900 border-red-500 text-white shadow-md'
+                    : 'bg-white dark:bg-[#0A0A0A] border-black/10 dark:border-white/12 text-neutral-700 dark:text-white/60 hover:text-black dark:hover:text-white hover:border-black/30 dark:hover:border-white/30'
+                }`}
+              >
+                SOFTWARE ({softwareCount})
+              </button>
             </div>
           </div>
 
-          {/* Academic Journey Timeline */}
-          <AcademicTimeline />
-
-          {/* Areas Grid */}
-          <div className="space-y-8 pt-12 border-t border-black/10 dark:border-white/10">
-            <h3 className="font-montserrat font-extrabold text-xl sm:text-2xl text-[#0F0F12] dark:text-white uppercase tracking-tight">
-              CORE AREAS OF EXPERTISE
-            </h3>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {AREAS.map((area, idx) => (
-                <div
-                  key={idx}
-                  className="bg-[#F8F9FA] dark:bg-[#050505] border border-black/10 dark:border-white/10 hover:border-red-600/40 p-6 transition-all duration-300 group shadow-sm"
-                >
-                  <div className="font-mono text-xs text-red-600 dark:text-red-500 font-bold mb-3">
-                    0{idx + 1}.
-                  </div>
-                  <h4 className="font-montserrat font-bold text-base text-[#0F0F12] dark:text-white uppercase tracking-tight mb-2 group-hover:text-red-700 dark:group-hover:text-red-400 transition-colors">
-                    {area.title}
-                  </h4>
-                  <p className="font-montserrat text-xs text-neutral-600 dark:text-white/60 leading-relaxed">
-                    {area.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
+          {/* Project Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {filteredProjects.map((project, idx) => (
+              <ProjectCard key={project.id} project={project} index={idx} />
+            ))}
           </div>
         </div>
       </section>
-
       {/* 3. WHAT I BUILD SECTION */}
       <section className="relative w-full bg-[#F8F9FA] dark:bg-[#050505] py-20 sm:py-24 lg:py-32 border-t border-black/10 dark:border-white/10 px-6 sm:px-10 lg:px-16 overflow-hidden">
         {/* Subtle Atmospheric Red Backdrop */}
@@ -178,74 +157,91 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* 4. FEATURED PROJECTS GRID SECTION */}
-      <section id="work" className="relative w-full bg-[#F8F9FA] dark:bg-[#050505] py-20 sm:py-24 lg:py-32 border-t border-black/10 dark:border-white/10 px-6 sm:px-10 lg:px-16">
-        <div className="max-w-7xl mx-auto space-y-12 sm:space-y-16">
-          {/* Header & Filter Controls */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 border-b border-black/10 dark:border-white/10 pb-8">
-            <div className="space-y-3">
+      {/* 2. ABOUT NOUREDDINE TAHADOUT & ACADEMIC PARCOURS */}
+      <section id="about" className="relative w-full bg-white dark:bg-[#0A0A0A] py-20 sm:py-24 lg:py-32 border-t border-black/10 dark:border-white/10 px-6 sm:px-10 lg:px-16 overflow-hidden">
+        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-red-600 to-transparent opacity-60" />
+        <div className="max-w-7xl mx-auto space-y-20 relative z-10">
+          {/* Top Biography Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-6 space-y-6">
               <div className="flex items-center gap-3">
-                <span className="w-2 h-2 rounded-full bg-red-600" />
+                <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse" />
                 <span className="font-montserrat font-extrabold text-xs sm:text-sm text-red-700 dark:text-red-500 tracking-[0.25em] uppercase">
-                  PORTFOLIO ARCHIVE
+                  BIOGRAPHY &amp; PROFILE
                 </span>
               </div>
               <h2 className="font-montserrat font-black text-3xl sm:text-4xl lg:text-5xl uppercase tracking-tight text-[#0F0F12] dark:text-white">
-                FEATURED PROJECTS
+                ABOUT NOUREDDINE TAHADOUT
               </h2>
-              <p className="font-montserrat text-sm text-neutral-600 dark:text-white/60 max-w-xl">
-                Explore 13 complete engineering repositories built by Noureddine Tahadout, spanning C/C++ systems, neural networks, WebSockets, graphics, and mobile apps.
+              <p className="font-montserrat text-base sm:text-lg text-neutral-800 dark:text-white/80 leading-relaxed">
+                I am <span className="text-black dark:text-white font-bold">Noureddine Tahadout</span>, a Master's student in Intelligent Processing Systems and software engineering student at 1337, seeking a PFE internship in AI and data engineering in 2027.
+              </p>
+              <p className="font-montserrat text-sm sm:text-base text-neutral-600 dark:text-white/60 leading-relaxed">
+                My projects explore machine learning, graph neural networks, generative AI, NLP and computer vision, supported by a foundation in software engineering.
               </p>
             </div>
 
-            {/* Filter Buttons */}
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => setFilter('all')}
-                className={`font-montserrat font-semibold text-xs tracking-widest uppercase px-5 py-3 border transition-all cursor-pointer ${
-                  filter === 'all'
-                    ? 'bg-red-900 border-red-500 text-white shadow-md'
-                    : 'bg-white dark:bg-[#0A0A0A] border-black/10 dark:border-white/12 text-neutral-700 dark:text-white/60 hover:text-black dark:hover:text-white hover:border-black/30 dark:hover:border-white/30'
-                }`}
-              >
-                ALL ({PROJECTS.length})
-              </button>
+            <div className="lg:col-span-6 bg-[#F8F9FA] dark:bg-[#050505] border border-black/10 dark:border-white/12 p-8 sm:p-10 border-l-4 border-l-red-600 space-y-6 shadow-md">
+              <h3 className="font-montserrat font-extrabold text-xs text-red-700 dark:text-red-400 tracking-widest uppercase">
+                ENGINEERING PROFILE
+              </h3>
+              <div className="grid grid-cols-2 gap-6 text-xs font-montserrat">
+                <div>
+                  <div className="text-neutral-500 dark:text-white/40 uppercase font-semibold">FULL NAME</div>
+                  <div className="text-[#0F0F12] dark:text-white font-bold mt-1">Noureddine Tahadout</div>
+                </div>
+                <div>
+                  <div className="text-neutral-500 dark:text-white/40 uppercase font-semibold">ROLE</div>
+                  <div className="text-[#0F0F12] dark:text-white font-bold mt-1">AI &amp; Data Engineering</div>
+                </div>
+                <div>
+                  <div className="text-neutral-500 dark:text-white/40 uppercase font-semibold">LOCATION</div>
+                  <div className="text-[#0F0F12] dark:text-white font-bold mt-1">Morocco</div>
+                </div>
+                <div>
+                  <div className="text-neutral-500 dark:text-white/40 uppercase font-semibold">LANGUAGES &amp; STACK</div>
+                  <div className="text-[#0F0F12] dark:text-white font-bold mt-1">C, C++, Python, TypeScript, React</div>
+                </div>
+              </div>
 
-              <button
-                type="button"
-                onClick={() => setFilter('ai-data')}
-                className={`font-montserrat font-semibold text-xs tracking-widest uppercase px-5 py-3 border transition-all cursor-pointer ${
-                  filter === 'ai-data'
-                    ? 'bg-red-900 border-red-500 text-white shadow-md'
-                    : 'bg-white dark:bg-[#0A0A0A] border-black/10 dark:border-white/12 text-neutral-700 dark:text-white/60 hover:text-black dark:hover:text-white hover:border-black/30 dark:hover:border-white/30'
-                }`}
-              >
-                AI &amp; DATA ({aiDataCount})
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setFilter('software-engineering')}
-                className={`font-montserrat font-semibold text-xs tracking-widest uppercase px-5 py-3 border transition-all cursor-pointer ${
-                  filter === 'software-engineering'
-                    ? 'bg-red-900 border-red-500 text-white shadow-md'
-                    : 'bg-white dark:bg-[#0A0A0A] border-black/10 dark:border-white/12 text-neutral-700 dark:text-white/60 hover:text-black dark:hover:text-white hover:border-black/30 dark:hover:border-white/30'
-                }`}
-              >
-                SOFTWARE ({softwareCount})
-              </button>
+              <div className="pt-4 border-t border-black/10 dark:border-white/10 flex items-center justify-between text-xs font-mono text-neutral-500 dark:text-white/50">
+                <span>IDENTITY: NOUREDDINE TAHADOUT</span>
+                <span>PFE 2027</span>
+              </div>
             </div>
           </div>
 
-          {/* Project Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredProjects.map((project, idx) => (
-              <ProjectCard key={project.id} project={project} index={idx} />
-            ))}
+          {/* Academic Journey Timeline */}
+          <AcademicTimeline />
+
+          {/* Areas Grid */}
+          <div className="space-y-8 pt-12 border-t border-black/10 dark:border-white/10">
+            <h3 className="font-montserrat font-extrabold text-xl sm:text-2xl text-[#0F0F12] dark:text-white uppercase tracking-tight">
+              CORE AREAS OF EXPERTISE
+            </h3>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {AREAS.map((area, idx) => (
+                <div
+                  key={idx}
+                  className="bg-[#F8F9FA] dark:bg-[#050505] border border-black/10 dark:border-white/10 hover:border-red-600/40 p-6 transition-all duration-300 group shadow-sm"
+                >
+                  <div className="font-mono text-xs text-red-600 dark:text-red-500 font-bold mb-3">
+                    0{idx + 1}.
+                  </div>
+                  <h4 className="font-montserrat font-bold text-base text-[#0F0F12] dark:text-white uppercase tracking-tight mb-2 group-hover:text-red-700 dark:group-hover:text-red-400 transition-colors">
+                    {area.title}
+                  </h4>
+                  <p className="font-montserrat text-xs text-neutral-600 dark:text-white/60 leading-relaxed">
+                    {area.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
+
     </div>
   );
 };
