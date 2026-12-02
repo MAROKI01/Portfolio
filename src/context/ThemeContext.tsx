@@ -14,7 +14,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [theme, setThemeState] = useState<Theme>(() => {
     const saved = localStorage.getItem('theme') as Theme;
     if (saved === 'dark' || saved === 'light') return saved;
-    return 'dark'; // Default theme is dark
+    return 'light'; // Default theme is light
   });
 
   useEffect(() => {
@@ -24,6 +24,8 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     } else {
       root.classList.remove('dark');
     }
+    root.classList.toggle('light', theme === 'light');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#050505' : '#F8F9FA');
     localStorage.setItem('theme', theme);
 
     // Inverted Dynamic Favicon Switcher for maximum browser tab contrast
