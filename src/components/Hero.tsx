@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Cpu, ArrowUpRight, ArrowDown, Mail } from 'lucide-react';
+import { Cpu, ArrowUpRight, ArrowDown, Mail, Download } from 'lucide-react';
 
 export const Hero: React.FC = () => {
   const scrollToWork = () => {
@@ -71,6 +71,15 @@ export const Hero: React.FC = () => {
             <span>EXPLORE MY WORK</span>
             <ArrowUpRight className="w-4 h-4 text-white group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
           </button>
+
+          <a
+            href="/Noureddine_Tahadout_AI_PFE_2027_Updated.pdf"
+            download="Noureddine_Tahadout_CV.pdf"
+            className="bg-white dark:bg-[#0A0A0A] hover:bg-neutral-100 dark:hover:bg-red-950/40 text-[#0F0F12] dark:text-white border border-black/10 dark:border-white/20 hover:border-red-500 px-7 py-3.5 font-montserrat font-semibold text-xs sm:text-sm tracking-widest uppercase transition-all duration-300 shadow-sm flex items-center gap-2.5 group pointer-events-auto"
+          >
+            <Download className="w-4 h-4 text-red-600 dark:text-red-500 group-hover:translate-y-0.5 transition-transform" aria-hidden="true" />
+            <span>DOWNLOAD CV</span>
+          </a>
 
           {/* Contact Button taking visitor to Contact Page */}
           <Link
