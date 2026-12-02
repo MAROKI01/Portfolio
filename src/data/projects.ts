@@ -49,7 +49,7 @@ export const PROJECTS: Project[] = [
     category: "ai-data",
     shortDescription: "Autonomous, memory-enabled AI Non-Player Characters powered by Mistral LLMs, LangGraph state orchestration, and 3D web environments.",
     description: "Developed during the Mistral AI Hackathon, this project builds autonomous AI NPCs capable of persistent memory, emotional state tracking, long-term contextual dialogue, and goal-driven action decision trees inside interactive 3D browser environments. Powered by Mistral's state-of-the-art open models and LangGraph state orchestration.",
-    technologies: ["Mistral AI", "LangGraph", "LangChain", "FastAPI", "Python", "React", "Three.js", "Vector DB"],
+    technologies: ["Mistral AI", "LangGraph", "LangChain", "FastAPI", "Python", "Babylon.js", "Deepgram"],
     image: "/images/npcs_mistral.jpg",
     githubUrl: "https://github.com/ABNmmd/NPCs-MistarlAI-Hackathon",
     features: [
@@ -64,7 +64,7 @@ export const PROJECTS: Project[] = [
       "Optimizing streaming inference latency for real-time 3D speech synthesis."
     ],
     concepts: ["Autonomous Agents", "LLM Reasoning", "State Graphs", "Vector Embeddings", "RAG Systems", "Event-Driven AI"],
-    architecture: "FastAPI backend serving agent execution pipelines built on LangGraph workflows, consuming Mistral AI APIs with low-latency streaming back to the React/Three.js frontend.",
+    architecture: "FastAPI backend serving agent execution pipelines built on LangGraph workflows, consuming Mistral AI APIs with low-latency streaming back to the Babylon.js frontend.",
     results: "Hackathon project demonstrating believable, emergent NPC behavior with reactive decision trees in real time."
   },
   {
@@ -93,30 +93,34 @@ export const PROJECTS: Project[] = [
     results: "Complete foundational mastery of enterprise C++ design patterns and systems programming principles."
   },
   {
-    id: "video-face-search",
-    title: "VIDEO FACE SEARCH",
-    repository: "MAROKI01/Video-face-search",
-    category: "ai-data",
-    shortDescription: "Computer vision pipeline for facial detection, deep embedding extraction, and sub-millisecond multi-video similarity search.",
-    description: "Video Face Search is an intelligent computer vision engine designed to index face embeddings across large video repositories. Utilizing deep learning face detection algorithms (MTCNN/RetinaFace) and facial recognition embeddings (FaceNet/ArcFace), the platform enables users to search for specific individuals across hours of raw video footage in milliseconds.",
-    technologies: ["Python", "OpenCV", "PyTorch", "FaceNet", "RetinaFace", "FAISS", "NumPy", "FFmpeg"],
-    image: "/images/video_face_search.jpg",
-    githubUrl: "https://github.com/MAROKI01/Video-face-search",
-    features: [
-      "Automated keyframe video extraction and face detection pipeline",
-      "Deep 128D/512D facial embedding extraction using pre-trained PyTorch neural networks",
-      "Ultra-fast nearest neighbor vector similarity search via FAISS indexing",
-      "Timestamped face appearance tracking & bounding box visual overlays",
-      "Batch video ingestion processing pipeline"
-    ],
-    challenges: [
-      "Optimizing frame-skipping heuristics and face alignment under varying lighting conditions, angles, and video resolutions.",
-      "Scalable vector indexing for fast retrieval across high-dimensional feature spaces."
-    ],
-    concepts: ["Computer Vision", "Facial Recognition", "Deep Embeddings", "Vector Search", "FFmpeg Pipelines", "Nearest Neighbor"],
-    architecture: "Multi-threaded video ingestion pipeline feeding deep learning inference models, storing face feature vectors in a FAISS index for sub-millisecond query retrieval.",
-    results: "Reduced video indexing processing time by 75% while maintaining 98%+ precision on target face search queries."
-  },
+  "id": "video-face-search",
+  "title": "REAL-TIME VIDEO ANALYSIS",
+  "repository": "MAROKI01/Video-face-search",
+  "category": "ai-data",
+  "shortDescription": "Real-time face detection and temporal search with interactive video timelines.",
+  "description": "A computer vision application using MediaPipe, OpenCV, PyAV and Streamlit WebRTC to detect faces and visualize when they appear in video.",
+  "technologies": [
+    "Python",
+    "MediaPipe",
+    "OpenCV",
+    "PyAV",
+    "Streamlit",
+    "Plotly"
+  ],
+  "image": "/images/video_face_search.jpg",
+  "githubUrl": "https://github.com/MAROKI01/Video-face-search",
+  "features": [
+    "Real-time face detection",
+    "Temporal search",
+    "Interactive Plotly timelines"
+  ],
+  "challenges": [
+    "Processing video frames in real time",
+    "Presenting face appearances along a timeline"
+  ],
+  "architecture": "Video input → frame processing → face detection → interactive timeline.",
+  "results": "Implemented face detection and timeline visualization."
+},
   {
     id: "irc-server",
     title: "IRC SERVER",
