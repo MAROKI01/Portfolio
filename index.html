@@ -1,10 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="light">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon_light.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon_dark.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
+    <script>
+      try {
+        const dark = localStorage.getItem('theme') === 'dark';
+        document.documentElement.classList.toggle('dark', dark);
+        document.documentElement.classList.toggle('light', !dark);
+      } catch {}
+    </script>
     <!-- Primary Page Title -->
     <title>Noureddine Tahadout | Software Developer &amp; Creative Designer</title>
     
@@ -12,7 +19,7 @@
     <meta name="description" content="Official portfolio of Noureddine Tahadout, a software developer and creative designer from Morocco. Explore his projects, skills, experience, and creative work." />
     <meta name="keywords" content="Noureddine Tahadout, Software Developer, Creative Designer, Software Engineer, AI Engineer, Data Science, C++, Python, Computer Vision, Systems Programming, Morocco, Portfolio" />
     <meta name="author" content="Noureddine Tahadout" />
-    <meta name="theme-color" content="#050505" />
+    <meta name="theme-color" content="#F8F9FA" />
 
     <!-- Canonical URL (Production domain placeholder - replace if custom domain is configured) -->
     <link rel="canonical" href="https://noureddinetahadout.vercel.app" />
