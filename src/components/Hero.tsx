@@ -1,4 +1,5 @@
 import React from 'react';
+import { PROJECTS } from '../data/projects';
 import { Link } from 'react-router-dom';
 import { Cpu, ArrowUpRight, ArrowDown, Mail, Download } from 'lucide-react';
 
@@ -11,9 +12,9 @@ export const Hero: React.FC = () => {
   };
 
   const STATS = [
-    { value: "13+", label: "Projects" },
-    { value: "3+", label: "AI / Data Projects" },
-    { value: "10+", label: "Software & Systems Projects" },
+    { value: String(PROJECTS.length), label: "Projects" },
+    { value: String(PROJECTS.filter(p => p.category === "ai-data").length), label: "AI / Data Projects" },
+    { value: String(PROJECTS.filter(p => p.category === "software-engineering").length), label: "Software & Systems Projects" },
   ];
 
   return (
@@ -40,14 +41,15 @@ export const Hero: React.FC = () => {
             </div>
             <span className="font-bold text-[#0F0F12] dark:text-white tracking-widest">NOUREDDINE TAHADOUT</span>
             <span className="text-neutral-400 dark:text-white/30">•</span>
-            <span>SOFTWARE DEVELOPER &amp; CREATIVE DESIGNER</span>
+            <span>AI &amp; DATA ENGINEERING</span>
           </div>
 
         </div>
 
+        <p className="mb-4 text-xs font-semibold tracking-widest uppercase text-red-700 dark:text-red-400">Available for PFE 2027</p>
         {/* Main Heading */}
         <h1 className="animate-fade-up-delay-1 font-montserrat font-black uppercase leading-[0.9] tracking-[-0.04em] text-[clamp(2.5rem,6.5vw,5.2rem)] text-[#0F0F12] dark:text-white mb-4 sm:mb-6 max-w-5xl">
-          <span className="sr-only">Noureddine Tahadout — Software Developer &amp; Creative Designer</span>
+          <span className="sr-only">Noureddine Tahadout — AI &amp; Data Engineering</span>
           BUILD.
           <br />
           THINK.
@@ -59,7 +61,7 @@ export const Hero: React.FC = () => {
 
         {/* Description */}
         <p className="animate-fade-up-delay-2 font-montserrat text-sm sm:text-base text-neutral-600 dark:text-white/60 leading-relaxed max-w-lg mb-6 sm:mb-8">
-          I build intelligent systems, scalable applications, and experimental digital experiences across AI, data, and software engineering.
+          Master’s student building intelligent systems through machine learning, generative AI, computer vision and data engineering.
         </p>
 
         {/* CTA & Projects Badge */}
@@ -68,7 +70,7 @@ export const Hero: React.FC = () => {
             onClick={scrollToWork}
             className="bg-red-900 hover:bg-red-800 text-white px-7 py-3.5 font-montserrat font-semibold text-xs sm:text-sm tracking-widest uppercase transition-all duration-300 hover:shadow-[0_0_30px_rgba(178,31,53,0.5)] flex items-center gap-3 border border-red-500/40 group cursor-pointer pointer-events-auto"
           >
-            <span>EXPLORE MY WORK</span>
+            <span>EXPLORE AI PROJECTS</span>
             <ArrowUpRight className="w-4 h-4 text-white group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
           </button>
 
@@ -91,7 +93,7 @@ export const Hero: React.FC = () => {
           </Link>
 
           <div className="flex flex-col border-l-2 border-red-600 dark:border-red-800/60 pl-6 py-0.5 font-montserrat">
-            <span className="text-xs font-bold tracking-widest text-[#0F0F12] dark:text-white uppercase">13 PROJECTS</span>
+            <span className="text-xs font-bold tracking-widest text-[#0F0F12] dark:text-white uppercase">{PROJECTS.length} PROJECTS</span>
             <span className="text-[11px] font-medium tracking-wider text-neutral-500 dark:text-white/50 uppercase mt-0.5">
               AI • SOFTWARE • SYSTEMS
             </span>
