@@ -9,9 +9,9 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="relative w-full bg-[#F0F1F5] dark:bg-[#050505] text-[#0F0F12] dark:text-white border-t border-black/10 dark:border-white/10 pt-16 sm:pt-20 pb-12 px-6 sm:px-10 lg:px-16 overflow-hidden transition-colors duration-300">
+    <footer className="relative w-full bg-[#F0F1F5] dark:bg-[#0D1715] text-[#172822] dark:text-white border-t border-black/10 dark:border-white/10 pt-16 sm:pt-20 pb-12 px-6 sm:px-10 lg:px-16 overflow-hidden transition-colors duration-300">
       {/* Dark Red Atmospheric Ambient Background */}
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-red-200/30 dark:bg-red-950/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-teal-200/30 dark:bg-teal-950/20 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute inset-0 tech-line-grid opacity-15 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto space-y-12 relative z-10">
@@ -21,13 +21,13 @@ export const Footer: React.FC = () => {
           <div className="md:col-span-6 space-y-4">
             <Link 
               to="/" 
-              className="font-montserrat font-black text-2xl sm:text-3xl tracking-wider text-[#0F0F12] dark:text-white uppercase flex items-baseline gap-1.5 group hover:text-red-600 dark:hover:text-red-400 transition-colors w-fit"
+              className="font-montserrat font-black text-2xl sm:text-3xl tracking-wider text-[#172822] dark:text-white uppercase flex items-baseline gap-1.5 group hover:text-teal-600 dark:hover:text-teal-400 transition-colors w-fit"
             >
               <span>NOUREDDINE</span>
-              <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-red-600 shadow-[0_0_10px_#B21F35] group-hover:scale-125 transition-transform shrink-0" />
+              <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-teal-600 shadow-[0_0_10px_#0F6B61] group-hover:scale-125 transition-transform shrink-0" />
             </Link>
-            <p className="font-montserrat font-semibold text-xs sm:text-sm text-red-700 dark:text-red-500 tracking-[0.25em] uppercase flex items-center gap-2">
-              <Cpu className="w-4 h-4 text-red-600 dark:text-red-500" />
+            <p className="font-montserrat font-semibold text-xs sm:text-sm text-teal-700 dark:text-teal-500 tracking-[0.25em] uppercase flex items-center gap-2">
+              <Cpu className="w-4 h-4 text-teal-600 dark:text-teal-500" />
               <span>SOFTWARE ENGINEER • AI &amp; DATA</span>
             </p>
             <p className="font-montserrat text-sm text-neutral-600 dark:text-white/60 leading-relaxed max-w-md pt-2">
@@ -37,7 +37,7 @@ export const Footer: React.FC = () => {
 
           {/* Quick Links Column */}
           <div className="md:col-span-3 space-y-4">
-            <h4 className="font-montserrat font-extrabold text-xs text-[#0F0F12] dark:text-white uppercase tracking-widest border-b border-black/10 dark:border-white/10 pb-2">
+            <h4 className="font-montserrat font-extrabold text-xs text-[#172822] dark:text-white uppercase tracking-widest border-b border-black/10 dark:border-white/10 pb-2">
               NAVIGATION
             </h4>
             <ul className="space-y-2.5 font-montserrat text-xs text-neutral-600 dark:text-white/60 tracking-wider uppercase">
@@ -62,7 +62,7 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-black dark:hover:text-white transition-colors hover:translate-x-1 inline-block text-red-600 dark:text-red-400 font-bold">
+                <Link to="/contact" className="hover:text-black dark:hover:text-white transition-colors hover:translate-x-1 inline-block text-teal-600 dark:text-teal-400 font-bold">
                   CONTACT NOUREDDINE TAHADOUT →
                 </Link>
               </li>
@@ -71,7 +71,7 @@ export const Footer: React.FC = () => {
 
           {/* Connect Column */}
           <div className="md:col-span-3 space-y-4">
-            <h4 className="font-montserrat font-extrabold text-xs text-[#0F0F12] dark:text-white uppercase tracking-widest border-b border-black/10 dark:border-white/10 pb-2">
+            <h4 className="font-montserrat font-extrabold text-xs text-[#172822] dark:text-white uppercase tracking-widest border-b border-black/10 dark:border-white/10 pb-2">
               CONNECT
             </h4>
             <div className="flex flex-col space-y-2.5 font-montserrat text-xs tracking-widest uppercase">
@@ -80,10 +80,10 @@ export const Footer: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Connect with Noureddine Tahadout on LinkedIn"
-                className="flex items-center justify-between p-2.5 border border-black/10 dark:border-white/10 bg-white dark:bg-[#0A0A0A] hover:border-red-500/50 hover:bg-red-50 dark:hover:bg-red-950/20 text-neutral-800 dark:text-white/80 hover:text-black dark:hover:text-white transition-all group shadow-sm"
+                className="flex items-center justify-between p-2.5 border border-black/10 dark:border-white/10 bg-white dark:bg-[#14211D] hover:border-teal-500/50 hover:bg-teal-50 dark:hover:bg-teal-950/20 text-neutral-800 dark:text-white/80 hover:text-black dark:hover:text-white transition-all group shadow-sm"
               >
                 <div className="flex items-center gap-2">
-                  <LinkedinIcon className="w-4 h-4 text-red-600 dark:text-red-500" />
+                  <LinkedinIcon className="w-4 h-4 text-teal-600 dark:text-teal-500" />
                   <span>LINKEDIN</span>
                 </div>
                 <ArrowUpRight className="w-3.5 h-3.5 text-neutral-500 dark:text-white/40 group-hover:text-black dark:group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -94,10 +94,10 @@ export const Footer: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Send email to Noureddine Tahadout"
-                className="flex items-center justify-between p-2.5 border border-black/10 dark:border-white/10 bg-white dark:bg-[#0A0A0A] hover:border-red-500/50 hover:bg-red-50 dark:hover:bg-red-950/20 text-neutral-800 dark:text-white/80 hover:text-black dark:hover:text-white transition-all group shadow-sm"
+                className="flex items-center justify-between p-2.5 border border-black/10 dark:border-white/10 bg-white dark:bg-[#14211D] hover:border-teal-500/50 hover:bg-teal-50 dark:hover:bg-teal-950/20 text-neutral-800 dark:text-white/80 hover:text-black dark:hover:text-white transition-all group shadow-sm"
               >
                 <div className="flex items-center gap-2">
-                  <Mail className="w-4 h-4 text-red-600 dark:text-red-500" />
+                  <Mail className="w-4 h-4 text-teal-600 dark:text-teal-500" />
                   <span>EMAIL (GMAIL)</span>
                 </div>
                 <ArrowUpRight className="w-3.5 h-3.5 text-neutral-500 dark:text-white/40 group-hover:text-black dark:group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -108,10 +108,10 @@ export const Footer: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Chat with Noureddine Tahadout on WhatsApp"
-                className="flex items-center justify-between p-2.5 border border-black/10 dark:border-white/10 bg-white dark:bg-[#0A0A0A] hover:border-red-500/50 hover:bg-red-50 dark:hover:bg-red-950/20 text-neutral-800 dark:text-white/80 hover:text-black dark:hover:text-white transition-all group shadow-sm"
+                className="flex items-center justify-between p-2.5 border border-black/10 dark:border-white/10 bg-white dark:bg-[#14211D] hover:border-teal-500/50 hover:bg-teal-50 dark:hover:bg-teal-950/20 text-neutral-800 dark:text-white/80 hover:text-black dark:hover:text-white transition-all group shadow-sm"
               >
                 <div className="flex items-center gap-2">
-                  <WhatsappIcon className="w-4 h-4 text-red-600 dark:text-red-500" />
+                  <WhatsappIcon className="w-4 h-4 text-teal-600 dark:text-teal-500" />
                   <span>WHATSAPP</span>
                 </div>
                 <ArrowUpRight className="w-3.5 h-3.5 text-neutral-500 dark:text-white/40 group-hover:text-black dark:group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -122,10 +122,10 @@ export const Footer: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="View Noureddine Tahadout GitHub profile"
-                className="flex items-center justify-between p-2.5 border border-black/10 dark:border-white/10 bg-white dark:bg-[#0A0A0A] hover:border-red-500/50 hover:bg-red-50 dark:hover:bg-red-950/20 text-neutral-800 dark:text-white/80 hover:text-black dark:hover:text-white transition-all group shadow-sm"
+                className="flex items-center justify-between p-2.5 border border-black/10 dark:border-white/10 bg-white dark:bg-[#14211D] hover:border-teal-500/50 hover:bg-teal-50 dark:hover:bg-teal-950/20 text-neutral-800 dark:text-white/80 hover:text-black dark:hover:text-white transition-all group shadow-sm"
               >
                 <div className="flex items-center gap-2">
-                  <GithubIcon className="w-4 h-4 text-red-600 dark:text-red-500" />
+                  <GithubIcon className="w-4 h-4 text-teal-600 dark:text-teal-500" />
                   <span>GITHUB</span>
                 </div>
                 <ArrowUpRight className="w-3.5 h-3.5 text-neutral-500 dark:text-white/40 group-hover:text-black dark:group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -141,10 +141,10 @@ export const Footer: React.FC = () => {
           </div>
           <button
             onClick={scrollToTop}
-            className="hover:text-black dark:hover:text-white transition-colors flex items-center gap-2 cursor-pointer border border-black/10 dark:border-white/10 px-3 py-1.5 bg-white dark:bg-[#0A0A0A] shadow-sm"
+            className="hover:text-black dark:hover:text-white transition-colors flex items-center gap-2 cursor-pointer border border-black/10 dark:border-white/10 px-3 py-1.5 bg-white dark:bg-[#14211D] shadow-sm"
           >
             <span>BACK TO TOP</span>
-            <span className="text-red-600 dark:text-red-500 font-bold">↑</span>
+            <span className="text-teal-600 dark:text-teal-500 font-bold">↑</span>
           </button>
         </div>
       </div>

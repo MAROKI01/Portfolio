@@ -39,7 +39,7 @@ export const ImageModal: React.FC<ImageModalProps> = ({ isOpen, onClose, imageSr
       onClick={onClose}
     >
       {/* Background Dark-Red Glow */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#5C0A14]/20 via-transparent to-black/80 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#14453C]/20 via-transparent to-black/80 pointer-events-none" />
 
       {/* Top Header Controls */}
       <div 
@@ -47,7 +47,7 @@ export const ImageModal: React.FC<ImageModalProps> = ({ isOpen, onClose, imageSr
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3">
-          <span className="font-montserrat font-extrabold text-xs text-red-500 tracking-widest uppercase border border-red-900/60 bg-red-950/50 px-3 py-1">
+          <span className="font-montserrat font-extrabold text-xs text-teal-500 tracking-widest uppercase border border-teal-900/60 bg-teal-950/50 px-3 py-1">
             FULL IMAGE VIEW
           </span>
           <span className="font-montserrat font-bold text-sm text-white tracking-wider uppercase truncate max-w-xs sm:max-w-md">
@@ -60,9 +60,9 @@ export const ImageModal: React.FC<ImageModalProps> = ({ isOpen, onClose, imageSr
           <button
             onClick={() => setZoomed(!zoomed)}
             title={zoomed ? "Zoom out" : "Zoom in"}
-            className="p-2 text-white/80 hover:text-white border border-white/15 hover:border-red-500/50 bg-[#0A0A0A] rounded transition-all cursor-pointer flex items-center gap-1.5 text-xs font-montserrat tracking-widest"
+            className="p-2 text-white/80 hover:text-white border border-white/15 hover:border-teal-500/50 bg-[#14211D] rounded transition-all cursor-pointer flex items-center gap-1.5 text-xs font-montserrat tracking-widest"
           >
-            {zoomed ? <ZoomOut className="w-4 h-4 text-red-400" /> : <ZoomIn className="w-4 h-4 text-red-400" />}
+            {zoomed ? <ZoomOut className="w-4 h-4 text-teal-400" /> : <ZoomIn className="w-4 h-4 text-teal-400" />}
             <span className="hidden sm:inline">{zoomed ? 'FIT SCREEN' : 'ZOOM'}</span>
           </button>
 
@@ -72,7 +72,7 @@ export const ImageModal: React.FC<ImageModalProps> = ({ isOpen, onClose, imageSr
             target="_blank"
             rel="noopener noreferrer"
             title="Open original image in new tab"
-            className="p-2 text-white/80 hover:text-white border border-white/15 hover:border-red-500/50 bg-[#0A0A0A] rounded transition-all cursor-pointer flex items-center gap-1.5 text-xs font-montserrat tracking-widest"
+            className="p-2 text-white/80 hover:text-white border border-white/15 hover:border-teal-500/50 bg-[#14211D] rounded transition-all cursor-pointer flex items-center gap-1.5 text-xs font-montserrat tracking-widest"
           >
             <ExternalLink className="w-4 h-4 text-white/70" />
             <span className="hidden sm:inline">ORIGINAL</span>
@@ -82,7 +82,7 @@ export const ImageModal: React.FC<ImageModalProps> = ({ isOpen, onClose, imageSr
           <button
             onClick={onClose}
             aria-label="Close modal"
-            className="p-2 text-white/80 hover:text-white border border-white/15 hover:border-red-500/50 bg-red-950/40 rounded transition-all cursor-pointer"
+            className="p-2 text-white/80 hover:text-white border border-white/15 hover:border-teal-500/50 bg-teal-950/40 rounded transition-all cursor-pointer"
           >
             <X className="w-6 h-6 text-white" />
           </button>
@@ -100,7 +100,7 @@ export const ImageModal: React.FC<ImageModalProps> = ({ isOpen, onClose, imageSr
         <img
           src={imageSrc}
           alt={`${title} - High resolution preview of engineering work by Noureddine Tahadout`}
-          className={`transition-all duration-300 rounded border border-white/20 shadow-[0_0_60px_rgba(143,23,38,0.4)] ${
+          className={`transition-all duration-300 rounded border border-white/20 shadow-[0_0_60px_rgba(15,107,97,0.4)] ${
             zoomed 
               ? 'max-w-none w-auto h-auto scale-110 cursor-zoom-out' 
               : 'max-w-full max-h-[80vh] w-auto h-auto object-contain cursor-zoom-in hover:scale-[1.01]'
