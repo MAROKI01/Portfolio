@@ -1,8 +1,7 @@
 import React from 'react';
-import { FIELD_NOTES } from '../data/fieldNotes';
-import { getProjectById } from '../data/projects';
+import { PROJECTS } from '../data/projects';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Download } from 'lucide-react';
+import { Cpu, ArrowUpRight, ArrowDown, Mail, Download } from 'lucide-react';
 
 type SignalDot = { x: number; y: number; opacity: number; dx: number; dy: number };
 
@@ -134,65 +133,141 @@ function SignalField() {
       ref={canvasRef}
       aria-hidden="true"
       data-signal-field
-      className="pointer-events-none absolute inset-x-0 top-0 h-44 w-full text-[#0F6B61] opacity-50 dark:text-[#62D4C2] sm:opacity-70"
+      className="pointer-events-none absolute right-0 top-[42%] h-[42%] w-[82%] -translate-y-1/2 text-[#0F6B61] opacity-20 dark:text-[#62D4C2] sm:w-[60%] lg:right-[4%] lg:top-[43%] lg:h-[64%] lg:w-[45%] lg:opacity-100"
     />
   );
 }
 
 export const Hero: React.FC = () => {
-  const [active, setActive] = React.useState(0);
-  const [trace, setTrace] = React.useState(0);
-  const note = FIELD_NOTES[active];
-  const project = getProjectById(note.id);
-
-  const selectProject = (index: number) => {
-    setActive(index);
-    setTrace(value => value + 1);
+  const scrollToWork = () => {
+    const workElem = document.getElementById('work');
+    if (workElem) {
+      workElem.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
   };
 
+  const STATS = [
+    { value: String(PROJECTS.length), label: "Projects" },
+    { value: String(PROJECTS.filter(p => p.category === "ai-data").length), label: "AI / Data Projects" },
+    { value: String(PROJECTS.filter(p => p.category === "software-engineering").length), label: "Software & Systems Projects" },
+  ];
+
   return (
-    <section className="notes-hero">
-      <div className="notes-hero-inner">
-        <div className="notes-intro">
-          <p className="notes-kicker"><span className="notes-brand-dot" aria-hidden="true" /> Applied AI Field Notes</p>
-          <h1>AI &amp; data<br className="hidden sm:block" /> engineering<span>.</span></h1>
-          <p className="notes-summary">I’m Noureddine Tahadout, a Master’s student in Rabat. I build AI systems you can see in action, from characters with memory to video you can search by time.</p>
-          <div className="notes-actions">
-            <a className="notes-button notes-primary" href="#work">See my work <ArrowUpRight size={17} aria-hidden="true" /></a>
-            <a className="notes-button notes-secondary" href="/Noureddine_Tahadout_AI_PFE_2027_Updated.pdf" download="Noureddine_Tahadout_CV.pdf">Download CV <Download size={17} aria-hidden="true" /></a>
-          </div>
-          <p className="notes-availability">Available for a 2027 PFE internship</p>
+    <section 
+      className="relative min-h-[90vh] lg:min-h-screen w-full flex flex-col justify-between overflow-hidden bg-[#F8F9FA] dark:bg-[#050505] text-[#0F0F12] dark:text-white pt-24 sm:pt-28 lg:pt-32 pb-8 sm:pb-12 transition-colors duration-300"
+    >
+      {/* Background Canvas */}
+      <div className="absolute inset-0 w-full h-full z-0 overflow-hidden pointer-events-none">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#F8F9FA] via-red-50/50 to-[#F8F9FA] dark:from-[#050505] dark:via-[#120306] dark:to-[#050505]">
+          <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-red-200/30 dark:bg-red-950/25 rounded-full blur-[140px]" />
         </div>
 
-        <div className="notes-board" aria-label="Explore featured project workflows">
-          <SignalField />
-          <div className="notes-board-content">
-            <p className="notes-kicker">How it works <span aria-hidden="true">/</span> Field notes</p>
-            <div className="notes-switcher" role="group" aria-label="Choose a project">
-              {FIELD_NOTES.map((entry, index) => (
-                <button key={entry.id} type="button" aria-pressed={active === index} aria-controls="project-signal" onClick={() => selectProject(index)}>
-                  {entry.label}
-                </button>
-              ))}
+        {/* Subtle Tech Grid Lines */}
+        <div className="absolute inset-0 tech-line-grid opacity-15 pointer-events-none" />
+      </div>
+
+      <SignalField />
+
+      {/* Hero Content Container */}
+      <div className="relative z-10 max-w-7xl w-full mx-auto px-6 sm:px-10 lg:px-16 my-auto">
+        {/* Tagline */}
+        <div className="animate-fade-up motion-reduce:!animate-none motion-reduce:!opacity-100 flex flex-wrap items-center justify-between gap-4 mb-4 sm:mb-6">
+          <div className="flex items-center gap-3 text-neutral-700 dark:text-white/70 text-xs sm:text-sm font-montserrat font-medium tracking-[0.3em] uppercase">
+            <div className="p-1.5 rounded bg-red-100 dark:bg-red-950/60 border border-red-300 dark:border-red-500/40 text-red-700 dark:text-red-400">
+              <Cpu className="w-4 h-4" />
             </div>
-            <div id="project-signal" aria-live="polite" aria-atomic="true">
-              <ol key={trace} className={trace ? 'notes-flow is-active' : 'notes-flow'} aria-label={note.label + ' workflow'}>
-                {note.steps.map((step, index) => (
-                  <li key={step} style={{ '--step': index } as React.CSSProperties}>
-                    <span className="notes-step" aria-hidden="true" />
-                    <span className="notes-stage">{['Input', 'Process', 'Result'][index]}</span>
-                    <span>{step}</span>
-                  </li>
-                ))}
-              </ol>
-              <figure className={'notes-evidence notes-evidence-' + active}>
-                {project?.image && <img src={project.image} alt={note.imageAlt} width="960" height="540" decoding="async" />}
-                <figcaption>{note.figure}</figcaption>
-              </figure>
-              <Link className="notes-case-link" to={`/project/${note.id}`}>Read the {note.label} case study <ArrowUpRight size={15} aria-hidden="true" /></Link>
-            </div>
+            <span className="font-bold text-[#0F0F12] dark:text-white tracking-widest">NOUREDDINE TAHADOUT</span>
+            <span aria-hidden="true" className="shrink-0 h-2 w-2 rounded-full bg-[#0F6B61] dark:bg-[#62D4C2]" />
+            <span>AI &amp; DATA ENGINEERING</span>
+          </div>
+
+        </div>
+
+        <p className="mb-4 text-xs font-semibold tracking-widest uppercase text-red-700 dark:text-red-400">Available for PFE 2027</p>
+        {/* Main Heading */}
+        <h1 className="animate-fade-up-delay-1 motion-reduce:!animate-none motion-reduce:!opacity-100 font-montserrat font-black uppercase leading-[0.9] tracking-[-0.04em] text-[clamp(2.5rem,6.5vw,5.2rem)] text-[#0F0F12] dark:text-white mb-4 sm:mb-6 max-w-5xl">
+          <span className="sr-only">Noureddine Tahadout — AI &amp; Data Engineering</span>
+          BUILD.
+          <br />
+          THINK.
+          <br />
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0F0F12] via-neutral-800 to-red-600 dark:from-white dark:via-white dark:to-red-500">
+            ENGINEER.
+          </span>
+        </h1>
+
+        {/* Description */}
+        <p className="animate-fade-up-delay-2 motion-reduce:!animate-none motion-reduce:!opacity-100 font-montserrat text-sm sm:text-base text-neutral-600 dark:text-white/60 leading-relaxed max-w-lg mb-6 sm:mb-8">
+          Master’s student building intelligent systems through machine learning, generative AI, computer vision and data engineering.
+        </p>
+
+        {/* CTA & Projects Badge */}
+        <div className="animate-fade-up-delay-3 motion-reduce:!animate-none motion-reduce:!opacity-100 flex flex-wrap items-center gap-4 sm:gap-6 mb-8 lg:mb-10">
+          <button
+            onClick={scrollToWork}
+            className="bg-red-900 hover:bg-red-800 text-white px-7 py-3.5 font-montserrat font-semibold text-xs sm:text-sm tracking-widest uppercase transition-all duration-300 hover:shadow-[0_0_30px_rgba(178,31,53,0.5)] flex items-center gap-3 border border-red-500/40 group cursor-pointer pointer-events-auto"
+          >
+            <span>EXPLORE AI PROJECTS</span>
+            <ArrowUpRight className="w-4 h-4 text-white group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+          </button>
+
+          <a
+            href="/Noureddine_Tahadout_AI_PFE_2027_Updated.pdf"
+            download="Noureddine_Tahadout_CV.pdf"
+            className="bg-white dark:bg-[#0A0A0A] hover:bg-neutral-100 dark:hover:bg-red-950/40 text-[#0F0F12] dark:text-white border border-black/10 dark:border-white/20 hover:border-red-500 px-7 py-3.5 font-montserrat font-semibold text-xs sm:text-sm tracking-widest uppercase transition-all duration-300 shadow-sm flex items-center gap-2.5 group pointer-events-auto"
+          >
+            <Download className="w-4 h-4 text-red-600 dark:text-red-500 group-hover:translate-y-0.5 transition-transform" aria-hidden="true" />
+            <span>DOWNLOAD CV</span>
+          </a>
+
+          {/* Contact Button taking visitor to Contact Page */}
+          <Link
+            to="/contact"
+            className="bg-white dark:bg-[#0A0A0A] hover:bg-neutral-100 dark:hover:bg-red-950/40 text-[#0F0F12] dark:text-white border border-black/10 dark:border-white/20 hover:border-red-500 px-7 py-3.5 font-montserrat font-semibold text-xs sm:text-sm tracking-widest uppercase transition-all duration-300 shadow-sm flex items-center gap-2.5 group pointer-events-auto"
+          >
+            <Mail className="w-4 h-4 text-red-600 dark:text-red-500 group-hover:scale-110 transition-transform" />
+            <span>CONTACT ME</span>
+          </Link>
+
+          <div className="flex flex-col border-l-2 border-red-600 dark:border-red-800/60 pl-6 py-0.5 font-montserrat">
+            <span className="text-xs font-bold tracking-widest text-[#0F0F12] dark:text-white uppercase">{PROJECTS.length} PROJECTS</span>
+            <span className="text-[11px] font-medium tracking-wider text-neutral-500 dark:text-white/50 uppercase mt-0.5">
+              AI • SOFTWARE • SYSTEMS
+            </span>
           </div>
         </div>
+
+        {/* Technical Stats Grid */}
+        <div className="animate-fade-up-delay-4 motion-reduce:!animate-none motion-reduce:!opacity-100 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5 pt-6 border-t border-black/10 dark:border-white/10 max-w-3xl">
+          {STATS.map((stat, idx) => (
+            <div 
+              key={idx} 
+              className="bg-white/90 dark:bg-[#0A0A0A]/95 border border-black/10 dark:border-white/10 p-4 sm:p-5 hover:border-red-600 dark:hover:border-red-900/60 transition-all duration-300 group shadow-sm dark:shadow-none"
+            >
+              <div className="font-montserrat font-black text-2xl sm:text-3xl text-[#0F0F12] dark:text-white group-hover:text-red-600 dark:group-hover:text-red-500 transition-colors tracking-tight">
+                {stat.value}
+              </div>
+              <div className="font-montserrat font-semibold text-[11px] text-neutral-500 dark:text-white/60 tracking-wider uppercase mt-1.5">
+                {stat.label}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Scroll Down Indicator */}
+      <div className="relative z-10 max-w-7xl w-full mx-auto px-6 sm:px-10 lg:px-16 pt-6 flex items-center justify-between text-xs text-neutral-500 dark:text-white/40 font-montserrat tracking-widest uppercase">
+        <div className="flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse motion-reduce:animate-none" />
+          <span>BASED IN ENGINEERING &amp; SYSTEMS</span>
+        </div>
+        <button 
+          onClick={scrollToWork}
+          className="flex items-center gap-2 hover:text-black dark:hover:text-white transition-colors cursor-pointer pointer-events-auto"
+        >
+          <span>SCROLL DOWN</span>
+          <ArrowDown className="w-4 h-4 text-red-500 animate-bounce motion-reduce:animate-none" />
+        </button>
       </div>
     </section>
   );

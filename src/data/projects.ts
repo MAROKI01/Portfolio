@@ -50,7 +50,7 @@ export const PROJECTS: Project[] = [
     shortDescription: "A 3D browser game with AI characters that remember conversations and react to the player’s choices.",
     description: "Built at the Mistral AI Hackathon, the game gives each NPC a personality, an emotional state, and a memory of prior interactions. A separate LangGraph workflow directs world events based on the player’s actions.",
     technologies: ["Mistral AI", "LangGraph", "LangChain", "FastAPI", "Python", "Babylon.js", "Deepgram"],
-    image: "/images/field-notes-npcs.webp",
+    image: "/images/npcs_mistral.jpg",
     githubUrl: "https://github.com/ABNmmd/NPCs-MistarlAI-Hackathon",
     features: [
       "Autonomous decision-making loops for interactive game entities",
@@ -107,7 +107,7 @@ export const PROJECTS: Project[] = [
     "Streamlit",
     "Plotly"
   ],
-  "image": "/images/field-notes-timeline.webp",
+  "image": "/images/video_face_search.jpg",
   "githubUrl": "https://github.com/MAROKI01/Video-face-search",
   "features": [
     "Real-time face detection",
