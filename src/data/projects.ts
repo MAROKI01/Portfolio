@@ -13,9 +13,39 @@ export interface Project {
   concepts?: string[];
   architecture?: string;
   results?: string;
+  status?: string;
+  imageAlt?: string;
 }
 
 export const PROJECTS: Project[] = [
+  {
+    id: "nabra",
+    title: "NABRA",
+    repository: "MAROKI01/Nabra",
+    category: "ai-data",
+    shortDescription: "Moroccan Darija sentiment analysis using a hybrid NLP model, with an interactive dashboard and offline CPU inference.",
+    description: "An academic NLP project for Moroccan customer feedback in Arabic script, Arabizi and code-switching. The final ensemble blends 60% DarijaBERT-mix and 40% logistic regression, with weights selected using validation macro-F1. The React interface and FastAPI backend expose sentiment predictions, explanations and satisfaction tracking.",
+    technologies: ["Python", "PyTorch", "Transformers", "scikit-learn", "FastAPI", "React", "Docker"],
+    image: "/images/nabra-dashboard.webp",
+    imageAlt: "Actual Nabra dashboard analyzing four sample reviews.",
+    githubUrl: "https://github.com/MAROKI01/Nabra",
+    features: [
+      "Three-class sentiment classification for Moroccan Darija feedback",
+      "Single, multiline and CSV/XLSX review analysis",
+      "Sentiment scores and word-removal explanations",
+      "Satisfaction index and result export",
+      "Browser recording and locally transcribed audio",
+      "CPU-only Docker inference with local model assets"
+    ],
+    challenges: [
+      "Handling data scarcity, dialect spelling, negation and code-switching.",
+      "Comparing classical and transformer models while tracking class imbalance and evaluation limitations."
+    ],
+    concepts: ["Text Preprocessing", "TF-IDF", "Logistic Regression", "Transformer Models", "Ensemble Learning", "Macro-F1", "Inference Parity"],
+    architecture: "React frontend → FastAPI inference endpoint → Darija preprocessing → blended probabilities from DarijaBERT and logistic regression. The CPU runtime uses locally supplied model assets.",
+    results: "All 127 reference predictions were reproduced in fresh CPU Python inference, FastAPI and offline CPU Docker. The exploratory benchmark macro-F1 was 72.48%; the same test set was reused during development, so this is not an independent performance estimate.",
+    status: "REFERENCE PREDICTIONS VERIFIED"
+  },
   {
     id: "cub3d",
     title: "CUB3D",
@@ -126,26 +156,28 @@ export const PROJECTS: Project[] = [
     title: "IRC SERVER",
     repository: "mrfoxGN/IRC",
     category: "software-engineering",
-    shortDescription: "Fully compliant RFC 1459 Internet Relay Chat (IRC) server written in C++ using non-blocking socket I/O multiplexing.",
-    description: "A robust, multi-client Internet Relay Chat (IRC) server built from scratch in C++. The server complies with RFC 1459 protocols, supporting real-time messaging, private channels, operator privileges, mode management, topic management, invite controls, and bot integration—all powered by single-threaded non-blocking socket multiplexing via poll().",
-    technologies: ["C++", "TCP/IP Sockets", "Non-blocking I/O", "poll() / select()", "IRC Protocol", "Network Programming"],
+    shortDescription: "A team-built C++98 IRC server with non-blocking TCP sockets and epoll-based I/O multiplexing.",
+    description: "A two-person 42 curriculum project implementing the essential behavior of an Internet Relay Chat server in C++98. The server listens for TCP connections and manages multiple registered clients with non-blocking sockets and epoll, including channels, private messages, channel modes and operator permissions.",
+    technologies: ["C++98", "TCP/IP Sockets", "Non-blocking I/O", "epoll", "IRC Protocol", "Linux"],
     image: "/images/irc_server.jpg",
+    imageAlt: "IRC server project illustration.",
     githubUrl: "https://github.com/mrfoxGN/IRC",
     features: [
-      "Single-threaded non-blocking I/O socket event loops with poll() multiplexing",
-      "Complete IRC authentication flow (PASS, NICK, USER commands)",
-      "Channel management operations (JOIN, PART, MODE, TOPIC, KICK, INVITE)",
-      "Private user-to-user and channel broadcast messaging protocol",
-      "Operator privileges & channel topic/mode access restrictions",
-      "Fully compatible with standard IRSSI and HexChat clients"
+      "Non-blocking TCP connections managed concurrently with epoll",
+      "IRC registration with PASS, NICK and USER",
+      "Channel management: JOIN, PART, MODE, TOPIC, KICK and INVITE",
+      "Private messages and channel broadcasting",
+      "Operator privileges and channel access restrictions",
+      "Per-client buffers for incomplete TCP commands"
     ],
     challenges: [
-      "Handling partial TCP socket packets and buffer fragmentation without blocking the event loop for other connected IRC clients.",
-      "Strict compliance with RFC 1459 numeric reply codes and error states."
+      "Handling fragmented and combined TCP requests without blocking other connected clients.",
+      "Maintaining consistent client registration, channel state and protocol replies."
     ],
-    concepts: ["Socket Multiplexing", "TCP Packets", "Protocol Parsing", "State Machine", "Buffer Allocation", "Event-Driven I/O"],
-    architecture: "Event-driven networking loop handling incoming socket reads/writes non-blockingly, backed by central user and channel state managers.",
-    results: "Seamlessly supported over 100 concurrent IRSSI IRC clients with zero CPU latency spikes and clean connection termination."
+    concepts: ["epoll", "Socket Multiplexing", "TCP Streams", "Protocol Parsing", "Per-client Buffers", "Event-Driven I/O"],
+    architecture: "Event-driven C++98 server using non-blocking TCP sockets, epoll and per-client input buffers, with client and channel state management.",
+    results: "Implemented the server-side IRC workflow with concurrent client handling, message routing, channel permissions and documented setup using existing IRC clients.",
+    status: "SOURCE DOCUMENTED"
   },
   {
     id: "daily-habit-tracker",
@@ -174,29 +206,31 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "transcendence",
-    title: "TRANSCENDENCE",
-    repository: "KhaledHihi/Transcendence-",
+    title: "DEVUP",
+    repository: "mrfoxGN/transcendence",
     category: "software-engineering",
-    shortDescription: "Real-time multiplayer Pong gaming platform with WebSockets, 3D graphics, OAuth2 2FA authentication, live chat, and microservices.",
-    description: "Transcendence is the ultimate full-stack web application capstone. It combines a real-time multiplayer 3D Pong game, 2FA/OAuth2 authentication, real-time WebSocket chat rooms, matchmaking queues, match history dashboards, user profiles, and microservices deployment inside Docker containers.",
-    technologies: ["TypeScript", "React", "Node.js", "WebSockets", "Three.js", "Docker", "PostgreSQL", "OAuth2 / 2FA"],
-    image: "/images/transcendence.jpg",
-    githubUrl: "https://github.com/KhaledHihi/Transcendence-",
+    shortDescription: "Developer workspace for collaborative planning, Kanban workflows, analytics and GitHub activity; frontend team contribution.",
+    description: "DevUP is a five-person 42 capstone project that brings software-team planning, communication and development activity into one workspace. My contribution focused on the React/TypeScript frontend, reusable design system, workflow interfaces, dashboards, responsive layouts and client integration with the team-built backend.",
+    technologies: ["React", "TypeScript", "Vite", "Socket.IO", "NestJS", "MySQL", "Docker Compose", "Nginx", "Playwright"],
+    image: "/images/devup-board.webp",
+    imageAlt: "DevUP's source-built Kanban interface using fictional sample workspace data.",
+    githubUrl: "https://github.com/mrfoxGN/transcendence",
     features: [
-      "Real-time 3D multiplayer gameplay rendered in Three.js",
-      "WebSocket protocol for low-latency server-authoritative game state sync",
-      "OAuth2 login via 42 Network API & Two-Factor Authentication (TOTP)",
-      "Live global & private messaging with friend lists & block lists",
-      "Matchmaking queues, tournament bracket generators, and rating leaderboards",
-      "Fully containerized deployment via Docker Compose"
+      "Workspace selection and responsive workspace interfaces",
+      "Backlog, Kanban boards, project planning and milestones",
+      "Team collaboration interfaces and file and note views",
+      "Task analytics and GitHub activity views",
+      "Reusable components, themes and API/real-time client integration",
+      "Playwright layout checks covering 12 workspace views across mobile and tablet sizes"
     ],
     challenges: [
-      "Eliminating network latency jitter in real-time ball and paddle movements using client-side prediction and server reconciliation.",
-      "Designing secure WebSocket session authentication alongside HTTP API endpoints."
+      "Fixing viewport overflow while preserving local horizontal scrolling for wide Kanban boards and tables.",
+      "Maintaining consistent responsive layouts and reusable UI across workspace workflows."
     ],
-    concepts: ["WebSockets", "Server-Authoritative Game Loop", "Client Prediction", "OAuth2 / 2FA", "Docker Compose", "Microservices"],
-    architecture: "Microservices architecture with API Gateway, dedicated WebSocket game engine service, authentication provider, and PostgreSQL database tier.",
-    results: "Delivered an enterprise-grade multiplayer web application supporting real-time matches at 60 FPS with full security compliance."
+    concepts: ["Responsive UI", "Reusable Component Design", "Client State", "REST APIs", "Real-time Integration", "Playwright Testing"],
+    architecture: "React and TypeScript frontend built with Vite and served by Nginx over HTTPS. The team-built NestJS backend handles REST and Socket.IO requests; MySQL stores relational data and Docker Compose orchestrates deployment.",
+    results: "Designed and implemented frontend workflows and reusable components. Added Playwright coverage for mobile viewport overflow across 12 workspace views plus an empty GitHub state, and corrected shell sizing while preserving board/table scrolling.",
+    status: "SOURCE AND CONTRIBUTIONS DOCUMENTED"
   },
   {
     id: "philosophers",

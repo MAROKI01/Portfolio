@@ -174,7 +174,7 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project }) => {
                 {project.results}
               </p>
               <div className="pt-4 border-t border-black/10 dark:border-white/10 font-mono text-xs text-red-700 dark:text-red-400/90 tracking-wider">
-                STATUS: VERIFIED &amp; TESTED
+                STATUS: {project.status ?? "VERIFIED & TESTED"}
               </div>
             </div>
           )}
