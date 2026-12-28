@@ -1,0 +1,45 @@
+/* One-shot, decorative welcome. No content is hidden unless the bootstrap opts in. */
+#welcome-screen{display:none}
+html.welcome-active #welcome-screen{
+ display:grid;place-items:center;position:fixed;inset:0;z-index:2147483000;
+ background:#101010;color:#fff;overflow:hidden;isolation:isolate;
+ contain:layout paint;cursor:default;-webkit-tap-highlight-color:transparent;
+}
+html.welcome-active #welcome-screen[data-dissolving=true]{background:transparent;pointer-events:none}
+#welcome-word{
+ display:block;font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;
+ font-size:clamp(4.6rem,13vw,11rem);font-weight:650;letter-spacing:-.075em;
+ line-height:1.2;text-align:center;white-space:nowrap;padding:0 .15em .08em;
+}
+#welcome-word[lang=ar]{font-family:"Segoe UI",Tahoma,Arial,sans-serif;letter-spacing:0;font-weight:700}
+#welcome-pixels{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;display:none}
+#welcome-screen[data-dissolving=true] #welcome-pixels{display:block}
+#welcome-screen[data-dissolving=true] #welcome-word{visibility:hidden}
+
+/* The intro owns the timing. Existing entrance animations start only after it finishes. */
+html.welcome-active .home-page .layered-hero .hero h1>span,
+html.welcome-active .home-page .layered-hero .hero-place,
+html.welcome-active .home-page .layered-hero .hero-text>.role-title,
+html.welcome-active .home-page .layered-hero .hero-text>.intro,
+html.welcome-active .home-page .layered-hero .hero-actions,
+html.welcome-active .home-page .layered-hero .hero-text>.availability,
+html.welcome-active .home-page .layered-hero .hero-social,
+html.welcome-active .home-page .layered-hero .portrait{
+ animation:none!important;opacity:0!important;
+}
+html.welcome-revealed .home-page .layered-hero .portrait{
+ animation:welcome-portrait .72s cubic-bezier(.18,.8,.24,1) 40ms both!important;
+}
+@keyframes welcome-portrait{from{opacity:0;transform:translate3d(0,18px,0) scale(.985)}to{opacity:1;transform:none}}
+@media(max-width:720px){
+ #welcome-word{font-size:clamp(4.3rem,17vw,7rem)}
+ html.welcome-revealed .home-page .layered-hero .portrait{animation-duration:.58s!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html.welcome-active #welcome-screen{display:none!important}
+ html.welcome-active .home-page .layered-hero .hero h1>span,
+ html.welcome-active .home-page .layered-hero .hero-place,
+ html.welcome-active .home-page .layered-hero .hero-text>*,
+ html.welcome-active .home-page .layered-hero .portrait{opacity:1!important;animation:none!important}
+ html.welcome-revealed .home-page .layered-hero .portrait{animation:none!important}
+}
