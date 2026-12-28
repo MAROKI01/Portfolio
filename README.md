@@ -1,32 +1,13 @@
-# React + TypeScript + Vite
+# Noureddine Tahadout — portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Public site: https://noureddinetahadout.vercel.app/
 
-Currently, two official plugins are available:
+The V58 editorial portfolio is a dependency-free static site. Its deployable source is under `portfolio/` (HTML, CSS, browser JavaScript, and assets), with separate phone-specific styles and interactions.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Run `npm run build` to copy the public source to `dist/` and retain compatibility with the previous CV download URL. Run `npm run dev` (after installing the existing development dependencies) to serve the source locally. Vercel uses the explicit build and output configuration in `vercel.json` and preserves old category/project routes.
 
-## React Compiler
+The previous React implementation remains in Git history and in the legacy `src/` and `public/` folders; it is no longer the production entrypoint. The launch commit has the previous production commit as its parent, so it can be reverted without erasing history.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Photograph and map attributions appear in the About section and `portfolio/assets/licenses/story-photographs.txt`. Other component/icon/font notices are included in the source.
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Component attribution: [Rare UI](https://rareui.com/) and [Lightswind UI](https://lightswind.com/) are credited for applicable free components; see the included notices. Other motion effects are independently authored.

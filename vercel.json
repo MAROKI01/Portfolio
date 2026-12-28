@@ -1,8 +1,99 @@
 {
-  "rewrites": [
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "installCommand": "echo \"Static portfolio: no dependency install required\"",
+  "redirects": [
     {
-      "source": "/((?!google.*\\.html|sitemap\\.xml|robots\\.txt|.*\\.[a-zA-Z0-9]+$).*)",
-      "destination": "/index.html"
+      "source": "/category/ai-data",
+      "destination": "/ai-data.html",
+      "permanent": false
+    },
+    {
+      "source": "/category/software-engineering",
+      "destination": "/software.html",
+      "permanent": false
+    },
+    {
+      "source": "/contact",
+      "destination": "/#contact",
+      "permanent": false
+    },
+    {
+      "source": "/project/nabra",
+      "destination": "/nabra.html",
+      "permanent": false
+    },
+    {
+      "source": "/project/npcs-mistral-ai",
+      "destination": "/npcs.html",
+      "permanent": false
+    },
+    {
+      "source": "/project/video-face-search",
+      "destination": "/vision.html",
+      "permanent": false
+    },
+    {
+      "source": "/project/transcendence",
+      "destination": "/devup.html",
+      "permanent": false
+    },
+    {
+      "source": "/project/cub3d",
+      "destination": "/software.html#project-cub3d",
+      "permanent": false
+    },
+    {
+      "source": "/project/cpp-modules",
+      "destination": "/software.html#project-cpp",
+      "permanent": false
+    },
+    {
+      "source": "/project/irc-server",
+      "destination": "/software.html#project-irc",
+      "permanent": false
+    },
+    {
+      "source": "/project/daily-habit-tracker",
+      "destination": "/software.html#project-habit",
+      "permanent": false
+    },
+    {
+      "source": "/project/philosophers",
+      "destination": "/software.html#project-philosophers",
+      "permanent": false
+    },
+    {
+      "source": "/project/minishell",
+      "destination": "/software.html#project-minishell",
+      "permanent": false
+    },
+    {
+      "source": "/project/so-long",
+      "destination": "/software.html#project-solong",
+      "permanent": false
+    },
+    {
+      "source": "/project/push-swap",
+      "destination": "/software.html#project-pushswap",
+      "permanent": false
+    },
+    {
+      "source": "/project/mini-talk",
+      "destination": "/software.html#project-minitalk",
+      "permanent": false
+    },
+    {
+      "source": "/project/medic-record-app",
+      "destination": "/software.html",
+      "permanent": false
+    },
+    {
+      "source": "/about",
+      "destination": "/#about",
+      "permanent": false
     }
   ]
 }
