@@ -71,8 +71,6 @@
     section.append(el('h3','',header));
     for(const node of source.querySelectorAll('h3,p,li,.source-links a')){
      if(node.closest('[aria-hidden=true],[data-nabra-example]'))continue;
-     // Structured decision rows already expose their heading and paragraph separately.
-     if(node.tagName==='LI'&&node.querySelector('h3,p,li'))continue;
      const value=text(node);if(!value)continue;
      if(node.tagName==='A'){
       const href=new URL(node.getAttribute('href'),url);if(!['https:','http:'].includes(href.protocol))continue;

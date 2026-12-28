@@ -39,9 +39,6 @@ const editorialMotion=(()=>{
   });
  }
  each('.selected-header .section-head>div,.gateway-heading,.toolkit-head>div,.experience-intro');
- each('.home-section-heading>div');
- each('.home-experience-grid article',':scope > h4',':scope > p');
- each('.home-resume>div',':scope > h3',':scope > p:not(.home-date)',':scope > .home-date');
  each('.gateway-copy>div',undefined,':scope > .gateway-detail',':scope > .gateway-count');
  each('.experience-row>div:last-child',undefined,':scope > p:not(.experience-context)',':scope > .experience-context');
  each('.showcase-copy',undefined,':scope > .showcase-problem,:scope > dl,:scope > .showcase-stack',':scope > .showcase-category');
@@ -266,19 +263,7 @@ const viewer=$('#viewer'),img=$('#viewer-img'),caption=$('#viewer-caption');let 
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){e.preventDefault();menu.open=false;trigger.focus()}});
   menu.addEventListener('focusout',e=>{if(e.relatedTarget&&!menu.contains(e.relatedTarget))menu.open=false});
   menu.querySelectorAll('[data-menu-preview]').forEach(link=>{const select=()=>{const key=link.dataset.menuPreview;menu.querySelectorAll('[data-menu-image]').forEach(img=>img.hidden=img.dataset.menuImage!==key);menu.querySelector('[data-menu-caption]').textContent=key==='nabra'?'Nabra · NLP application':'DevUP · project workspace'};link.addEventListener('pointerenter',select);link.addEventListener('focus',select)});
-  // Fine-pointer hover opens the same native disclosure; keyboard/touch can still click it.
-  const menuFine=matchMedia('(hover:hover) and (pointer:fine)');
-  let closeMenuTimer=0;
-  const cancelMenuClose=()=>clearTimeout(closeMenuTimer);
-  trigger.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&menuFine.matches){cancelMenuClose();menu.open=true}});
-  menu.addEventListener('pointerenter',cancelMenuClose);
-  menu.addEventListener('pointerleave',e=>{
-   if(e.pointerType==='mouse'&&menuFine.matches){cancelMenuClose();closeMenuTimer=setTimeout(()=>{if(!menu.matches(':focus-within'))menu.open=false},180)}
-  });
   menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.open=false));
-  // Use source-built screenshots already present in the portfolio for meaningful previews.
-  const previews={nabra:'images/nabra-dashboard.webp',devup:'images/devup-board.webp'};
-  menu.querySelectorAll('[data-menu-image]').forEach(img=>{if(previews[img.dataset.menuImage])img.src=previews[img.dataset.menuImage]});
  }
  // A single elastic blob travels between the two floating shortcuts.
  const actions=$('.floating-actions');
@@ -767,17 +752,14 @@ const viewer=$('#viewer'),img=$('#viewer-img'),caption=$('#viewer-caption');let 
  `;
  document.head.append(style);
  const pointer=document.createElement('div');pointer.id='signature-pointer';pointer.setAttribute('aria-hidden','true');pointer.innerHTML='<span></span>';document.body.append(pointer);
- let raf=0,x=0,y=0,active=false,cue='';
+ let raf=0,x=0,y=0,active=false;
  const interactive='a[href],button,summary,[role=button],[role=tab],label';
  const editable='input,textarea,select,[contenteditable]:not([contenteditable=false]),iframe,dialog[open]';
- function hide(){cancelAnimationFrame(raf);raf=0;root.removeAttribute('data-signature-pointer');pointer.dataset.active='false';pointer.dataset.pressed='false';delete pointer.dataset.cue;pointer.firstElementChild.removeAttribute('data-label')}
- function paint(){raf=0;pointer.style.transform='translate3d('+x+'px,'+y+'px,0)';pointer.dataset.active=String(active);if(cue){pointer.dataset.cue='true';pointer.firstElementChild.dataset.label=cue}else{delete pointer.dataset.cue;pointer.firstElementChild.removeAttribute('data-label')}root.setAttribute('data-signature-pointer','')}
+ function hide(){cancelAnimationFrame(raf);raf=0;root.removeAttribute('data-signature-pointer');pointer.dataset.active='false';pointer.dataset.pressed='false'}
+ function paint(){raf=0;pointer.style.transform='translate3d('+x+'px,'+y+'px,0)';pointer.dataset.active=String(active);root.setAttribute('data-signature-pointer','')}
  function move(event){
   if(!fine.matches||motion.matches||event.pointerType!=='mouse'||root.classList.contains('welcome-active')||!(event.target instanceof Element)||event.target.closest(editable)){hide();return}
-  x=event.clientX;y=event.clientY;
-  const project=event.target.closest('[data-project-cursor],.showcase-image,.project-row .project-cover,.project-row img');
-  cue=project?(project.dataset.projectCursor||'View project'):'';
-  active=Boolean(cue||event.target.closest(interactive));
+  x=event.clientX;y=event.clientY;active=Boolean(event.target.closest(interactive));
   if(!raf)raf=requestAnimationFrame(paint)
  }
  document.addEventListener('pointermove',move,{passive:true});
@@ -848,18 +830,4 @@ const viewer=$('#viewer'),img=$('#viewer-img'),caption=$('#viewer-caption');let 
   fine.addEventListener('change',idle);reduce.addEventListener('change',idle);
   idle();
  });
-})();
-
-
-// A shared, unobtrusive return path after long project and story pages.
-(()=>{
- const root=$('.foot-main');if(!root)return;
- const wrap=document.createElement('div');wrap.className='footer-top-control';
- const button=document.createElement('button');button.type='button';button.className='footer-top-button';
- button.innerHTML='Back to top <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>';
- button.addEventListener('click',()=>{
-  const first=document.querySelector('main h1')||document.querySelector('main')||document.querySelector('header a');if(first){if(!first.hasAttribute('tabindex'))first.setAttribute('tabindex','-1');first.focus({preventScroll:true})}
-  window.scrollTo({top:0,behavior:reduce.matches?'instant':'smooth'});
- });
- wrap.append(button);root.append(wrap);
 })();
