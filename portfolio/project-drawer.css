@@ -1,0 +1,82 @@
+/* Shared bottom sheet. Keep lightweight summaries visible before opening details. */
+html.drawer-ready .showcase-tabs button[aria-selected=true]{box-shadow:none}
+html.drawer-ready .showcase-copy>.showcase-proof,
+html.drawer-ready .showcase-copy>.showcase-stack,
+html.drawer-ready .showcase-copy>.showcase-problem{display:none}
+html.drawer-ready .showcase-copy{padding-block:0}
+html.drawer-ready .showcase-link{margin-top:6px}
+html.drawer-ready .showcase-tabs button[aria-selected=true]::before{color:#ff9658}
+html.drawer-ready .project-row>div:not(.row-title)>p:not(:first-child),
+html.drawer-ready .project-row>.row-title>.row-link,
+html.drawer-ready .project-row>.row-title>.row-muted{display:none}
+html.drawer-ready .project-row{cursor:pointer}
+html.drawer-ready .project-row .project-preview-open{margin-left:0;color:#ffac7b}
+html.drawer-ready .project-row .project-preview-open svg{width:17px;height:17px}
+html.drawer-ready .showcase-image{cursor:pointer}
+html.project-drawer-open{overflow:hidden}
+html.project-drawer-open [data-hover-preview]{visibility:hidden!important;opacity:0!important}
+@media(min-width:801px){
+ html.drawer-ready .showcase-panel{grid-template-rows:auto auto;gap:12px}
+ html.drawer-ready .showcase-copy h3{font-size:clamp(1.32rem,1.75vw,1.8rem)}
+ html.drawer-ready .showcase-copy .showcase-link{display:inline-flex}
+}
+@media(max-width:720px){
+ html.drawer-ready .showcase-copy{padding:14px!important}
+ html.drawer-ready .showcase-copy h3{margin:2px 0 9px}
+ html.drawer-ready .showcase-link{width:100%;min-height:48px}
+}
+
+#project-detail-drawer{
+ box-sizing:border-box;position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,1120px);
+ max-width:none;height:auto;max-height:min(89dvh,900px);padding:0;border:1px solid #ffffff22;
+ border-radius:24px 24px 0 0;background:#131214;color:#f7f5f4;
+ overflow:hidden;box-shadow:0 -18px 90px #0009;overscroll-behavior:contain;
+}
+#project-detail-drawer[open]{display:flex;flex-direction:column;animation:drawer-in .36s cubic-bezier(.2,.83,.24,1) both}
+#project-detail-drawer::backdrop{background:#030303bb;animation:drawer-backdrop-in .25s ease-out both}
+#project-detail-drawer[data-closing=true]{animation:drawer-out .22s cubic-bezier(.4,0,1,1) both}
+#project-detail-drawer[data-closing=true]::backdrop{animation:drawer-backdrop-out .22s both}
+@keyframes drawer-in{from{transform:translate3d(0,110%,0)}to{transform:none}}
+@keyframes drawer-out{from{transform:none}to{transform:translate3d(0,105%,0)}}
+@keyframes drawer-backdrop-in{from{opacity:0}to{opacity:1}}
+@keyframes drawer-backdrop-out{from{opacity:1}to{opacity:0}}
+.drawer-handle{height:17px;display:grid;place-items:center;touch-action:none;flex:none}
+.drawer-handle::before{content:"";height:4px;width:42px;background:#696367;border-radius:4px;display:block}
+.drawer-top{display:flex;flex:none;gap:18px;align-items:center;justify-content:space-between;padding:8px clamp(16px,3vw,38px) 20px;border-bottom:1px solid #ffffff15}
+.drawer-kicker{margin:0 0 6px!important;color:#ff985c!important;font-size:.78rem!important;letter-spacing:.08em;font-weight:680;text-transform:uppercase;line-height:1.4}
+#drawer-project-title{margin:0;font-size:clamp(1.82rem,4.2vw,3.3rem);font-weight:670;letter-spacing:-.055em;line-height:1.07;overflow-wrap:anywhere}
+.drawer-close{background:#242124;color:#fff;border:1px solid #ffffff20;border-radius:50%;width:44px;height:44px;min-width:44px;display:grid;place-items:center;cursor:pointer;font:24px/1 system-ui}
+.drawer-close:hover{background:#38251d;color:#ffab75}
+.drawer-scroll{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:clamp(16px,3vw,36px);padding-bottom:max(26px,env(safe-area-inset-bottom));scrollbar-color:#6c5650 #181719}
+.drawer-overview{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
+.drawer-figure{margin:0;min-width:0}
+.drawer-figure img{display:block;width:100%;max-height:52vh;object-fit:contain;background:#080809;border:1px solid #ffffff1a;border-radius:15px}
+.drawer-figure figcaption{margin:8px 0 0;color:#a9a4a5;font-size:.79rem;line-height:1.45}
+.drawer-summary{color:#e2dedc;font-size:1.03rem;line-height:1.55;margin:0 0 16px}
+.drawer-detail{border-top:1px solid #ffffff20;margin:14px 0 0;padding-top:13px}
+.drawer-detail h3,.drawer-full h3{color:#ffaf7d;font-size:.92rem;margin:0 0 6px;font-weight:700}
+.drawer-detail p,.drawer-full p,.drawer-full li{margin:0 0 9px;color:#d7d3d2;font-size:.93rem;line-height:1.55}
+.drawer-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.drawer-tags span{border-radius:20px;background:#ffffff09;border:1px solid #ffffff1a;color:#e4d8d2;padding:5px 10px;font-size:.76rem;font-weight:650}
+.drawer-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}
+.drawer-actions a,.drawer-full a{color:#ffac78;text-decoration:underline;text-underline-offset:3px}
+.drawer-actions a:first-child{background:#ff782d;color:#12100e;min-height:44px;padding:11px 15px;border-radius:9px;text-decoration:none;font-weight:750;display:inline-flex;align-items:center}
+.drawer-actions span{font-size:.85rem;color:#b4afb0}
+.drawer-full{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.drawer-full section{min-width:0;border-top:1px solid #ffffff1c;padding-top:14px;overflow-wrap:anywhere}
+.drawer-full section h4{font-size:.88rem;color:#f1eeee;margin:12px 0 5px}
+.drawer-full ul{padding-left:18px;margin:0}
+.drawer-full[hidden]{display:none}
+#project-detail-drawer :focus-visible{outline:2px solid #ff985c;outline-offset:3px}
+@media(max-width:720px){
+ #project-detail-drawer{max-height:94dvh;border-radius:22px 22px 0 0}
+ .drawer-top{padding-bottom:14px}
+ .drawer-overview,.drawer-full{grid-template-columns:1fr}
+ .drawer-figure img{max-height:36vh;border-radius:12px}
+ .drawer-scroll{padding:16px 16px max(22px,env(safe-area-inset-bottom))}
+ .drawer-full{gap:14px;margin-top:20px}
+}
+@media(prefers-reduced-motion:reduce){
+ #project-detail-drawer,#project-detail-drawer[open],#project-detail-drawer[data-closing=true],
+ #project-detail-drawer::backdrop{animation:none!important}
+}
