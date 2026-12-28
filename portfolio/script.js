@@ -773,3 +773,68 @@ const viewer=$('#viewer'),img=$('#viewer-img'),caption=$('#viewer-caption');let 
  window.addEventListener('blur',hide);
  fine.addEventListener?.('change',hide);motion.addEventListener?.('change',hide);
 })();
+
+// Responsive variable-font wordmark: a local weight wave follows the pointer.
+// The invisible bold glyph reserves its maximum advance, so the name never
+// reflows or jumps as individual letters change thickness.
+(()=>{
+ const marks=$$('.footer-wordmark');if(!marks.length)return;
+ const fine=matchMedia('(hover:hover) and (pointer:fine)');
+ const style=document.createElement('style');
+ style.textContent=`
+ .footer-wordmark[data-weight-wave]{color:#fff;font-family:Manrope,Arial,sans-serif;text-shadow:none;letter-spacing:-.067em}
+ .footer-wordmark[data-weight-wave]>.weight-word{display:inline-flex;align-items:baseline;flex:none;white-space:nowrap}
+ .weight-glyph{display:inline-grid;grid-template-columns:auto;grid-template-rows:auto;align-items:baseline;justify-items:center;vertical-align:baseline;min-width:0}
+ .weight-glyph::before{content:attr(data-glyph);grid-area:1/1;visibility:hidden;font-weight:800;pointer-events:none}
+ .weight-glyph>span{grid-area:1/1;font-weight:var(--glyph-weight,500);transition:font-weight .28s cubic-bezier(.2,.75,.25,1)}
+ @media(prefers-reduced-motion:reduce){.weight-glyph>span{transition:none}}
+ `;
+ document.head.append(style);
+ marks.forEach(mark=>{
+  const words=Array.from(mark.children),letters=[];
+  words.forEach(word=>{
+   const name=word.textContent;word.classList.add('weight-word');word.setAttribute('aria-hidden','true');
+   word.replaceChildren(...Array.from(name,char=>{
+    const slot=document.createElement('span'),glyph=document.createElement('span');
+    slot.className='weight-glyph';slot.dataset.glyph=char;glyph.textContent=char;slot.append(glyph);letters.push(slot);return slot;
+   }));
+  });
+  mark.dataset.weightWave='';
+  mark.setAttribute('role','img');
+  let frame=0,pointerX=0,pointerY=0,active=false;
+  const weight=(el,value)=>el.style.setProperty('--glyph-weight',String(Math.round(value)));
+  function idle(){
+   active=false;cancelAnimationFrame(frame);frame=0;
+   let i=0;words.forEach(word=>{
+    const count=word.children.length;
+    [...word.children].forEach((letter,j)=>{
+     const p=words[0].offsetTop===words[words.length-1].offsetTop?i/(letters.length-1):j/Math.max(1,count-1);
+     weight(letter,250+550*Math.pow(Math.sin(Math.PI*p),1.4));i++;
+    });
+   });
+  }
+  function paint(){
+   frame=0;
+   if(!active||reduce.matches||!fine.matches){idle();return;}
+   // Stable glyph bounds allow the wave to move without chasing layout shifts.
+   const bounds=letters.map(el=>el.getBoundingClientRect());
+   const nearest=bounds.reduce((best,r,i)=>Math.hypot(pointerX-r.left-r.width/2,pointerY-r.top-r.height/2)<best.d?{i,d:Math.hypot(pointerX-r.left-r.width/2,pointerY-r.top-r.height/2)}:best,{i:0,d:Infinity});
+   const near=bounds[nearest.i],radius=Math.max(near.height*.86,near.width*2.25);
+   letters.forEach((letter,i)=>{
+    const r=bounds[i],dx=(pointerX-r.left-r.width/2)/radius,dy=(pointerY-r.top-r.height/2)/Math.max(radius,r.height);
+    const influence=Math.exp(-2.35*(dx*dx+dy*dy*.48));
+    weight(letter,220+580*influence);
+   });
+  }
+  mark.addEventListener('pointermove',e=>{
+   if(!fine.matches||reduce.matches||e.pointerType==='touch')return;
+   active=true;pointerX=e.clientX;pointerY=e.clientY;
+   if(!frame)frame=requestAnimationFrame(paint);
+  },{passive:true});
+  mark.addEventListener('pointerleave',idle);
+  mark.addEventListener('pointercancel',idle);
+  fine.addEventListener('change',idle);reduce.addEventListener('change',idle);
+  if('ResizeObserver' in window)new ResizeObserver(()=>{if(!active)idle()}).observe(mark);
+  idle();
+ });
+})();
