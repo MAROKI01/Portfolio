@@ -52,3 +52,7 @@ html[data-signature-pointer] #signature-pointer span{transition:width .19s cubic
 @keyframes editorial-readable-title{from{opacity:.3;transform:translate3d(-14px,0,0)}to{opacity:1;transform:none}}
 .home-refine-section [data-editorial=title][data-editorial-state=entered]{animation:editorial-readable-title .34s cubic-bezier(.22,.76,.25,1) both}
 @media(prefers-reduced-motion:reduce){.home-refine-section [data-editorial=title][data-editorial-state=entered]{animation:none!important}}
+/* Ensure the labelled circle is independent of the original dot's scale. */
+html[data-signature-pointer] #signature-pointer[data-active=true][data-cue]:not([data-pressed=true]) span{transform:translate(-50%,-50%) scale(1);opacity:.96}
+html[data-signature-pointer] #signature-pointer[data-active=true][data-cue][data-pressed=true] span{transform:translate(-50%,-50%) scale(.91)}
+.home-tech-chip img{filter:brightness(0) invert(1);opacity:.88}
