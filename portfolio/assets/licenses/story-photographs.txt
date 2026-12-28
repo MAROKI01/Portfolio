@@ -5,3 +5,8 @@ The WebP copies are resized/cropped adaptations under the respective original li
 CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
 CC0: https://creativecommons.org/publicdomain/zero/1.0/
 Terrain: Natural Earth public-domain 1:50m datasets, cropped and color graded. https://www.naturalearthdata.com/
+
+Current About photos are remote image references to their publishers (not bundled in this release); no open reuse license is asserted.
+FST Béni Mellal · Campus entrance — 9rayti.com, https://www.9rayti.com/concoursa/preinscription-en-1ere-annee-de-licence-a-la-fst-beni-mellal-2017 | image: https://uploads.9rayti.com/2017/06/Pr%C3%A9inscription-en-1%C3%A8re-ann%C3%A9e-de-licence-%C3%A0-la-FST-B%C3%A9ni-Mellal-2017.png
+1337 Coding School · Benguerir campus — 1337 Coding School, https://1337.ma/ar/benguerir/ | image: https://1337.ma/static/2580e3acd9163af65f3b771ba1b962c2/ec6c5/banner.jpg
+Faculté des Sciences de Rabat · Main entrance — Faculté des Sciences de Rabat, https://www.fsr.ac.ma/presentation-fsr | image: https://www.fsr.ac.ma/sites/default/files/fsr-import/photo_contact4-48d7b99f.jpeg
