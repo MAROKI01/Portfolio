@@ -2,7 +2,7 @@
 #welcome-screen{display:none}
 html.welcome-active #welcome-screen{
  display:grid;place-items:center;position:fixed;inset:0;z-index:2147483000;
- background:#101010;color:#fff;overflow:hidden;isolation:isolate;
+ background:#ff782d;color:#19110b;overflow:hidden;isolation:isolate;
  contain:layout paint;cursor:default;-webkit-tap-highlight-color:transparent;
 }
 html.welcome-active #welcome-screen[data-dissolving=true]{background:transparent;pointer-events:none}

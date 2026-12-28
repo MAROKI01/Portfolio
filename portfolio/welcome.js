@@ -6,10 +6,10 @@
  const word=screen.querySelector('#welcome-word'), canvas=screen.querySelector('#welcome-pixels');
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
  const greetings=[
-  {word:'Hello',lang:'en',bg:'#101010',fg:'#fff'},
+  {word:'Hello',lang:'en',bg:'#ff782d',fg:'#19110b'},
   {word:'Bonjour',lang:'fr',bg:'#9a3c14',fg:'#fff'},
   {word:'سلام',lang:'ar',bg:'#f5e9d7',fg:'#17120d'},
-  {word:'Azul',lang:'zgh',bg:'#ff782d',fg:'#19110b'}
+  {word:'Azul',lang:'zgh',bg:'#000000',fg:'#fff'}
  ];
  const small=matchMedia('(max-width:720px)').matches;
  const dwell=small?300:335, dissolveLength=small?450:585;
