@@ -273,3 +273,11 @@ body{overscroll-behavior-x:none;overflow-x:clip}
  .journey-intro[data-entered=true] h2{animation:mobile-title-in .51s var(--app-ease) both}
  .journey-intro[data-entered=true]>p:last-child{animation:mobile-copy-in .42s var(--app-ease) .10s both}
 }
+
+/* A small project still adds evidence to each mobile journey chapter. */
+.journey-photo img{object-position:center 45%}
+.journey-evidence{display:grid;grid-template-columns:minmax(102px,37%) minmax(0,1fr);gap:12px;align-items:center;margin:16px 0 0;padding:12px 0 0;border-top:1px solid #ffffff20}
+.journey-evidence img{width:100%;aspect-ratio:1.7;height:auto;object-fit:contain;background:#151418;border-radius:5px;display:block}
+.journey-evidence figcaption{display:grid;gap:4px;padding:0;font-size:.83rem;text-shadow:none;line-height:1.35}
+.journey-evidence figcaption small{font-size:.75rem}
+.journey-panel-copy{min-height:0;padding-bottom:14px}
