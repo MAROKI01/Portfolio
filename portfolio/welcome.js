@@ -1,4 +1,4 @@
-/* A short multilingual greeting followed by a low-resolution canvas pixel dissolve. */
+/* A short multilingual greeting followed by a low-resolution canvas directional pixel wave. */
 (() => {
  'use strict';
  const root=document.documentElement, screen=document.getElementById('welcome-screen');
@@ -12,7 +12,7 @@
   {word:'Azul',lang:'zgh',bg:'#000000',fg:'#fff'}
  ];
  const small=matchMedia('(max-width:720px)').matches;
- const dwell=small?300:335, dissolveLength=small?450:585;
+ const dwell=small?300:335, dissolveLength=small?520:720;
  let timer=0,frame=0,done=false,wordMotion;
  const clean=()=>{
   if(done)return;done=true;
@@ -39,22 +39,31 @@
  function dissolve(){
   const context=canvas.getContext('2d',{alpha:true});
   if(!context){clean();return}
-  // One pixel = one tile. Shuffle once; only clear the newly dissolved tiles per frame.
+  // One canvas pixel = one screen tile. A slightly staggered radial front travels outward.
   const tile=small?19:22;
   const cols=Math.ceil(screen.clientWidth/tile), rows=Math.ceil(screen.clientHeight/tile);
   if(!cols||!rows){clean();return}
   canvas.width=cols;canvas.height=rows;
   context.fillStyle=greetings[3].bg;context.fillRect(0,0,cols,rows);
-  const cells=Array.from({length:cols*rows},(_,i)=>i);
-  for(let i=cells.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[cells[i],cells[j]]=[cells[j],cells[i]]}
+  const cx=(cols-1)/2,cy=(rows-1)/2;
+  const cells=Array.from({length:cols*rows},(_,i)=>{
+   const x=i%cols,y=Math.floor(i/cols);
+   // Jitter is limited to the moving front: distant tiles cannot disappear early.
+   const radius=Math.hypot(x-cx,y-cy)+Math.sin(x*12.9898+y*78.233)*.65;
+   return {x,y,radius};
+  }).sort((a,b)=>a.radius-b.radius);
+  const outerRadius=cells[cells.length-1].radius+.1;
   screen.dataset.dissolving='true';
   let cleared=0,start;
   const tick=now=>{
    if(done)return;
    if(start===undefined)start=now;
    const elapsed=Math.min(1,(now-start)/dissolveLength);
-   const count=Math.floor(cells.length*(elapsed*elapsed*(3-2*elapsed)));
-   while(cleared<count){const c=cells[cleared++];context.clearRect(c%cols,Math.floor(c/cols),1,1)}
+   const progress=elapsed*elapsed*(3-2*elapsed);
+   const radius=outerRadius*progress;
+   while(cleared<cells.length&&cells[cleared].radius<=radius){
+    const {x,y}=cells[cleared++];context.clearRect(x,y,1,1)
+   }
    if(elapsed===1){clean();return}
    frame=requestAnimationFrame(tick);
   };
