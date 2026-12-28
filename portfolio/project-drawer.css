@@ -80,3 +80,39 @@ html.project-drawer-open [data-hover-preview]{visibility:hidden!important;opacit
  #project-detail-drawer,#project-detail-drawer[open],#project-detail-drawer[data-closing=true],
  #project-detail-drawer::backdrop{animation:none!important}
 }
+
+/* The project title is the only visible action; its hit area covers the row. */
+html.drawer-ready .project-row{position:relative;isolation:isolate}
+html.drawer-ready .project-row .row-title h2{margin-bottom:0}
+html.drawer-ready .project-row .project-title-action{
+ display:inline!important;min-height:0!important;padding:0!important;margin:0!important;
+ border:0!important;background:transparent!important;box-shadow:none!important;
+ color:inherit!important;font:inherit!important;letter-spacing:inherit!important;text-align:left;
+ line-height:inherit!important;border-radius:0!important;
+}
+html.drawer-ready .project-row .project-title-action::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
+html.drawer-ready .project-row .project-title-action:focus-visible{outline:2px solid #ff9a62;outline-offset:5px}
+html.drawer-ready .project-row .mobile-project-cover{position:relative;z-index:2}
+html.drawer-ready .project-row .mobile-cover-expand{display:none}
+@media(min-width:721px){
+ html.drawer-ready .project-row{
+  padding:clamp(22px,2.5vw,35px) 16px;
+  border-radius:0;
+  align-items:center;
+  transition:background .24s ease,border-color .24s ease,border-radius .24s ease;
+ }
+ html.drawer-ready .project-row .row-title h2{font-size:clamp(1.3rem,2.2vw,1.8rem)}
+ html.drawer-ready .project-row .row-title .meta{margin-bottom:9px}
+ html.drawer-ready .project-row>div:not(.row-title)>p:first-child{margin:0}
+ html.drawer-ready .project-row:focus-within{
+  background:linear-gradient(111deg,#2b1d17,#1a1716 67%);border-color:transparent;border-radius:14px;
+ }
+}
+@media(min-width:721px) and (hover:hover) and (pointer:fine){
+ html.drawer-ready .project-row:hover{
+  background:linear-gradient(111deg,#2b1d17,#1a1716 67%);border-color:transparent;border-radius:14px;
+ }
+ html.drawer-ready .project-row:hover .row-title h2{color:#fff}
+ html.drawer-ready .project-row:hover>div:not(.row-title)>p:first-child{color:#e1d1c8}
+}
+@media(prefers-reduced-motion:reduce){html.drawer-ready .project-row{transition:none!important}}

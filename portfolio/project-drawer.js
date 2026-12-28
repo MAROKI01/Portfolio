@@ -117,11 +117,22 @@
   gallery.querySelectorAll('.project-row').forEach(row=>{
    const button=row.querySelector('[data-preview-open]'), info=row.querySelector(':scope > div:not(.row-title)'),name=text(row.querySelector('h2'));
    if(!button||!info)return;
-   button.setAttribute('aria-label','View details for '+name);button.setAttribute('aria-haspopup','dialog');
-   button.innerHTML='<span>View details</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
+   // The existing preview control becomes the project heading itself, not an extra button.
+   // Its stretched hit area makes the whole row interactive while retaining keyboard access.
+   const heading=row.querySelector('h2');
+   button.classList.add('project-title-action');
+   button.setAttribute('aria-label',name+' — project details');button.setAttribute('aria-haspopup','dialog');
+   button.textContent=name;
+   heading.replaceChildren(button);
    const launch=()=>open({title:name,meta:text(row.querySelector('.meta')),summary:text(info.querySelector('p')),contribution:text(info.querySelector('.contribution')),stack:text(info.querySelector('.stack')),image:row.dataset.previewSrc,caption:row.dataset.previewCaption,kind:row.dataset.previewKind,link:row.querySelector('.row-link'),note:text(row.querySelector('.row-muted'))},button);
    // Capture replaces the old image-only Preview action; mobile image enlargement remains available.
    button.addEventListener('click',e=>{e.stopImmediatePropagation();e.preventDefault();launch()},true);
+   const cover=row.querySelector('[data-mobile-cover-open]');
+   if(cover){
+    cover.setAttribute('aria-label','View '+name+' project details');
+    cover.setAttribute('aria-haspopup','dialog');
+    cover.addEventListener('click',e=>{e.stopImmediatePropagation();e.preventDefault();launch()},true);
+   }
    row.addEventListener('click',e=>{
     if(e.defaultPrevented||e.target.closest('a,button,input,textarea,select')||String(window.getSelection()).length)return;
     launch()
