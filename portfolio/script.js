@@ -172,7 +172,29 @@ const viewer=$('#viewer'),img=$('#viewer-img'),caption=$('#viewer-caption');let 
  const previewImg=float.querySelector('img'),captionTitle=float.querySelector('strong'),captionKind=float.querySelector('figcaption span');
  const fine=matchMedia('(hover: hover) and (pointer: fine)');
  let row=null,token=0,raf=0,x=0,y=0,w=300,h=240,px=null,py=null,lastFrame=0;
- function hide(){++token;row=null;px=py=null;lastFrame=0;float.removeAttribute('data-visible');if(raf){cancelAnimationFrame(raf);raf=0}}
+ let blocked=false,lastPointer=null,resetPointer=null;
+ const root=document.documentElement;
+ const modalOpen=()=>viewer?.open||root.classList.contains('project-drawer-open');
+ function hide(){++token;if(row)row.removeAttribute('data-preview-hover');row=null;px=py=null;lastFrame=0;float.removeAttribute('data-visible');if(raf){cancelAnimationFrame(raf);raf=0}}
+ // A modal can suppress pointerleave, and the browser can restore a stale hover on close/back.
+ // Require real pointer movement before reactivating the row after a project opens or closes.
+ function reset(){hide();blocked=true;resetPointer=lastPointer&&[...lastPointer]}
+ document.addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse')return;
+  lastPointer=[e.clientX,e.clientY];
+  if(blocked&&!modalOpen()&&(!resetPointer||e.clientX!==resetPointer[0]||e.clientY!==resetPointer[1]))blocked=false;
+ },{capture:true,passive:true});
+ document.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse')lastPointer=[e.clientX,e.clientY];
+  root.setAttribute('data-gallery-pointer','');
+ },{capture:true,passive:true});
+ document.addEventListener('keydown',e=>{if(e.key==='Tab'||(!modalOpen()&&(e.key==='Enter'||e.key===' ')))root.removeAttribute('data-gallery-pointer')},true);
+ // Capture must precede the drawer's stopImmediatePropagation click handler.
+ view.addEventListener('click',e=>{if(e.target.closest('.project-row'))reset()},true);
+ document.addEventListener('close',e=>{if(e.target===viewer||e.target.id==='project-detail-drawer')reset()},true);
+ addEventListener('pagehide',reset);
+ addEventListener('pageshow',reset);
+ addEventListener('blur',reset);
  function position(now=0){raf=0;const margin=15,gap=26;
   let left=x+gap;if(left+w>innerWidth-margin)left=x-gap-w;
   let top=y+gap;if(top+h>innerHeight-margin)top=y-gap-h;
@@ -186,13 +208,13 @@ const viewer=$('#viewer'),img=$('#viewer-img'),caption=$('#viewer-caption');let 
  }
  function move(e){x=e.clientX;y=e.clientY;if(!raf&&float.dataset.visible==='true')raf=requestAnimationFrame(position)}
  function show(next,e){
-  if(innerWidth<=720||!fine.matches||e.pointerType==='touch'||next.closest('[hidden]')||view.querySelector('[data-gallery-ripple][data-active]')||viewer.open)return;
+  if(blocked||modalOpen()||innerWidth<=720||!fine.matches||e.pointerType==='touch'||next.closest('[hidden]')||view.querySelector('[data-gallery-ripple][data-active]'))return;
   x=e.clientX;y=e.clientY;if(row===next){move(e);return}
-  const version=++token;if(raf){cancelAnimationFrame(raf);raf=0}row=next;px=py=null;lastFrame=0;float.removeAttribute('data-visible');
+  const version=++token;if(raf){cancelAnimationFrame(raf);raf=0}if(row)row.removeAttribute('data-preview-hover');row=next;next.setAttribute('data-preview-hover','');px=py=null;lastFrame=0;float.removeAttribute('data-visible');
   captionTitle.textContent=next.dataset.previewTitle;captionKind.textContent=next.dataset.previewKind;
   previewImg.src=next.dataset.previewSrc;
   previewImg.decode().catch(()=>{}).then(()=>{
-   if(version!==token||row!==next||!previewImg.naturalWidth)return;
+   if(version!==token||row!==next||blocked||modalOpen()||!previewImg.naturalWidth)return;
    const ratio=previewImg.naturalWidth/previewImg.naturalHeight;
    float.style.setProperty('--peek-width',Math.round(Math.min(320,218*ratio,innerWidth-30))+'px');
    previewImg.style.aspectRatio=ratio;const bounds=float.getBoundingClientRect();w=bounds.width;h=bounds.height;position();float.dataset.visible='true';
@@ -207,7 +229,7 @@ const viewer=$('#viewer'),img=$('#viewer-img'),caption=$('#viewer-caption');let 
  });
  view.querySelector('[data-gallery-switch]').addEventListener('click',hide);
  view.querySelector('#project-search').addEventListener('input',hide);view.querySelector('#project-filter')?.addEventListener('change',hide);
- addEventListener('popstate',hide);
+ addEventListener('popstate',reset);
  addEventListener('scroll',hide,{passive:true});addEventListener('resize',hide,{passive:true});
  fine.addEventListener('change',hide);
  document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});

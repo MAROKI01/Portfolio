@@ -92,6 +92,8 @@ html.drawer-ready .project-row .project-title-action{
 }
 html.drawer-ready .project-row .project-title-action::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
 html.drawer-ready .project-row .project-title-action:focus-visible{outline:2px solid #ff9a62;outline-offset:5px}
+/* Keep keyboard focus accessible, but do not simulate hover after pointer-driven dialog return. */
+html.drawer-ready[data-gallery-pointer] .project-row .project-title-action:focus{outline:none}
 html.drawer-ready .project-row .mobile-project-cover{position:relative;z-index:2}
 html.drawer-ready .project-row .mobile-cover-expand{display:none}
 @media(min-width:721px){
@@ -104,15 +106,12 @@ html.drawer-ready .project-row .mobile-cover-expand{display:none}
  html.drawer-ready .project-row .row-title h2{font-size:clamp(1.3rem,2.2vw,1.8rem)}
  html.drawer-ready .project-row .row-title .meta{margin-bottom:9px}
  html.drawer-ready .project-row>div:not(.row-title)>p:first-child{margin:0}
- html.drawer-ready .project-row:focus-within{
-  background:linear-gradient(111deg,#2b1d17,#1a1716 67%);border-color:transparent;border-radius:14px;
- }
 }
 @media(min-width:721px) and (hover:hover) and (pointer:fine){
- html.drawer-ready .project-row:hover{
+ html.drawer-ready .project-row[data-preview-hover]{
   background:linear-gradient(111deg,#2b1d17,#1a1716 67%);border-color:transparent;border-radius:14px;
  }
- html.drawer-ready .project-row:hover .row-title h2{color:#fff}
- html.drawer-ready .project-row:hover>div:not(.row-title)>p:first-child{color:#e1d1c8}
+ html.drawer-ready .project-row[data-preview-hover] .row-title h2{color:#fff}
+ html.drawer-ready .project-row[data-preview-hover]>div:not(.row-title)>p:first-child{color:#e1d1c8}
 }
 @media(prefers-reduced-motion:reduce){html.drawer-ready .project-row{transition:none!important}}
