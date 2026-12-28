@@ -1,0 +1,22 @@
+/* Native, bounded scroll story: the page scrolls normally and the left heading pins
+   only until the last experience has passed. Keep the mobile layout unchanged. */
+@media (min-width:801px) and (min-height:540px) {
+  .experience-band:not([data-scroll-story="true"]) .experience-inner {
+    align-items:start;
+  }
+  .experience-band:not([data-scroll-story="true"]) .experience-intro {
+    position:sticky;
+    top:clamp(72px,16svh,155px);
+    align-self:start;
+  }
+  .experience-band:not([data-scroll-story="true"]) .experience-list {
+    min-width:0;
+  }
+  .experience-band:not([data-scroll-story="true"]) .experience-row {
+    box-sizing:border-box;
+    min-height:clamp(235px,46svh,460px);
+    padding-block:clamp(26px,5svh,56px);
+    align-content:center;
+    align-items:start;
+  }
+}
