@@ -32,7 +32,7 @@
 .journey-pin-photo figcaption span {font-size:clamp(.58rem,.77vw,.68rem);color:#ffa16d}
 .journey-pin-photo[data-map-photo=beni] {left:65%;top:43%}
 .journey-pin-photo[data-map-photo=benguerir] {left:9%;top:43%}
-.journey-pin-photo[data-map-photo=rabat] {left:61%;top:8%}
+.journey-pin-photo[data-map-photo=rabat] {left:64%;top:0%}
 .journey-scroll[data-map-scroll=true] {height:220svh}
 .journey-scroll[data-map-scroll=true] .journey-map-pin {position:sticky;top:0;height:100svh;display:grid;align-items:center}
 .journey-scroll[data-map-scroll=true] .journey-map-layout {padding-block:18px}
