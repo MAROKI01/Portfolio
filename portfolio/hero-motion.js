@@ -9,7 +9,7 @@
  const fine=matchMedia('(min-width:721px) and (hover:hover) and (pointer:fine)');
  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
  const allowed=()=>fine.matches&&!reduced.matches;
- let canvas,ctx,active=false,visible=true,frame=0,last=0,x=0,y=0,tx=0,ty=0,bounds,headX=0,headY=0;
+ let canvas,ctx,source,sourceCtx,active=false,visible=true,frame=0,last=0,x=0,y=0,tx=0,ty=0,bounds,headX=0,headY=0;
  let bands=[],width=0,height=0;
  const clamp=(v,l,h)=>Math.max(l,Math.min(h,v));
  function smooth(a,b,v){const f=clamp((v-a)/(b-a),0,1);return f*f*(3-2*f)}
@@ -24,18 +24,18 @@
  function draw(){
    if(!active||!ctx||!width||!height||!img.naturalWidth)return;
    ctx.clearRect(0,0,width,height);
-   if(Math.abs(x)<.0001&&Math.abs(y)<.0001){ctx.drawImage(img,0,0,width,height);return}
-   const sw=img.naturalWidth,sh=img.naturalHeight;
+   if(Math.abs(x)<.0001&&Math.abs(y)<.0001){ctx.drawImage(source,0,0,width,height);return}
+   const sw=source.width,sh=source.height;
    const split=bands[bands.length-1];
    // Rest of the portrait is a single unchanged draw, not a moving overlay.
-   ctx.drawImage(img,0,split*sh,sw,(1-split)*sh,0,Math.round(split*height),width,height-Math.round(split*height));
+   ctx.drawImage(source,0,split*sh,sw,(1-split)*sh,0,Math.round(split*height),width,height-Math.round(split*height));
    for(let j=0;j<bands.length-1;j++){
      const a=bands[j],b=bands[j+1],mid=(a+b)/2;
      const top=Math.round(warpY(a)*height),bottom=Math.round(warpY(b)*height);if(bottom<=top)continue;
      let left=0;
      for(let i=0;i<cuts.length-1;i++){
        const u=cuts[i],v=cuts[i+1],right=i===cuts.length-2?width:Math.round(warpX(v,mid)*width);
-       if(right>left)ctx.drawImage(img,u*sw,a*sh,(v-u)*sw,(b-a)*sh,left,top,right-left,bottom-top);
+       if(right>left)ctx.drawImage(source,u*sw,a*sh,(v-u)*sw,(b-a)*sh,left,top,right-left,bottom-top);
        left=right;
      }
    }
@@ -49,9 +49,9 @@
    if(drawnWidth<1)return;
    const w=Math.min(img.naturalWidth,Math.ceil(drawnWidth*Math.min(devicePixelRatio||1,1.25))),h=Math.round(w*4/3);
    if(w!==width||h!==height){width=w;height=h;canvas.width=w;canvas.height=h;
-     ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='low';const n=Math.max(28,Math.ceil(h*.44/5));bands=Array.from({length:n+1},(_,i)=>i/n*.44);
+     source.width=w;source.height=h;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='low';const n=Math.max(28,Math.ceil(h*.44/5));bands=Array.from({length:n+1},(_,i)=>i/n*.44);
    }
-   draw();
+   sourceCtx.clearRect(0,0,width,height);sourceCtx.drawImage(img,0,0,width,height);draw();
  }
  function tick(now){
    frame=0;if(!active||!visible||document.hidden)return;
@@ -66,7 +66,7 @@
  function refresh(){
    if(!allowed()){reset(true);active=false;delete portrait.dataset.motionReady;return}
    if(!img.complete||!img.naturalWidth||document.hidden)return;
-   if(!canvas){canvas=document.createElement('canvas');canvas.className='portrait-motion';canvas.setAttribute('aria-hidden','true');ctx=canvas.getContext('2d',{alpha:true});if(!ctx){canvas=null;return}portrait.append(canvas)}
+   if(!canvas){canvas=document.createElement('canvas');canvas.className='portrait-motion';canvas.setAttribute('aria-hidden','true');ctx=canvas.getContext('2d',{alpha:true});if(!ctx){canvas=null;return}source=document.createElement('canvas');sourceCtx=source.getContext('2d',{alpha:true});if(!sourceCtx){canvas=null;return}portrait.append(canvas)}
    active=true;size();if(width&&height)portrait.dataset.motionReady='true';
  }
  hero.addEventListener('pointerenter',()=>{bounds=hero.getBoundingClientRect()},{passive:true});
