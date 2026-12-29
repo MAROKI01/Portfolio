@@ -321,19 +321,7 @@ const viewer=$('#viewer'),img=$('#viewer-img'),caption=$('#viewer-caption');let 
   reduce.addEventListener('change',()=>{if(reduce.matches)morph?.cancel()});
  }
  const fine=matchMedia('(hover:hover) and (pointer:fine)');const enabled=()=>fine.matches&&!reduce.matches&&innerWidth>720;
- // One hero photograph, rendered as grayscale plus a masked, warm true-color copy.
- const portrait=$('.portrait'), basePhoto=portrait?.querySelector('picture');
- if(portrait&&basePhoto&&fine.matches&&innerWidth>720){
-  const layer=basePhoto.cloneNode(true);layer.classList.add('portrait-color');layer.setAttribute('aria-hidden','true');
-  const duplicate=layer.querySelector('img');duplicate.alt='';duplicate.removeAttribute('fetchpriority');portrait.append(layer);const entryLight=document.createElement('span');entryLight.className='portrait-entry-light';entryLight.setAttribute('aria-hidden','true');portrait.append(entryLight);
-  let frame=0,x=0,y=0,portraitBounds=null;
-  const stage=portrait.closest('.hero-stage');
-  portrait.addEventListener('pointerenter',()=>{portraitBounds=portrait.getBoundingClientRect()});
-  addEventListener('resize',()=>{portraitBounds=null},{passive:true});
-  portrait.addEventListener('pointermove',e=>{if(!enabled())return;const r=portraitBounds||(portraitBounds=portrait.getBoundingClientRect());x=e.clientX-r.left;y=e.clientY-r.top;if(!frame)frame=requestAnimationFrame(()=>{frame=0;portrait.style.setProperty('--focus-x',x+'px');portrait.style.setProperty('--focus-y',y+'px');if(portrait.dataset.focus!=='true')portrait.dataset.focus='true';if(stage){stage.style.setProperty('--orbit-x',((x/r.width-.5)*18).toFixed(2)+'px');stage.style.setProperty('--orbit-y',((y/r.height-.5)*12).toFixed(2)+'px')}})},{passive:true});
-  portrait.addEventListener('pointerleave',()=>{if(frame){cancelAnimationFrame(frame);frame=0}portrait.dataset.focus='false';const stage=portrait.closest('.hero-stage');if(stage){stage.style.setProperty('--orbit-x','0px');stage.style.setProperty('--orbit-y','0px')}});
-  const reset=()=>portrait.dataset.focus='false';fine.addEventListener('change',reset);reduce.addEventListener('change',reset);
- }
+ // Portrait motion is handled by the dedicated illustrated hero script.
  const collections=$('.collections');if(collections){
   const cards=collections.querySelectorAll('.collection');
   let raf=0,x=0,y=0;
