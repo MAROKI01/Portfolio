@@ -1,0 +1,58 @@
+/* One continuous passage from experience to personal journey; no spacer element. */
+#experience{
+ padding-bottom:0;
+ background:
+  radial-gradient(ellipse 68% 44vh at 31% 100%,#c44d1c42 0%,#8d290f27 39%,transparent 78%),
+  radial-gradient(ellipse 50% 34vh at 80% 100%,#ff6b2419 0%,transparent 80%),
+  #09090a;
+}
+#experience .experience-row:last-child{border-bottom:0}
+#about{
+ background:
+  radial-gradient(ellipse 68% 44vh at 31% 0%,#c44d1c42 0%,#8d290f27 39%,transparent 78%),
+  radial-gradient(ellipse 50% 34vh at 80% 0%,#ff6b2419 0%,transparent 80%),
+  #09090a;
+}
+#about .journey-map-pin::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.8;
+ /* The warm, broad haze echoes the existing hero and footer rather than drawing a line. */
+ background:
+  radial-gradient(ellipse at 28% 35%,#c44d1c3d,transparent 58%),
+  radial-gradient(ellipse at 5% 75%,#8d290f24,transparent 49%),
+  radial-gradient(ellipse at 80% 65%,#ff6b2410,transparent 45%);
+}
+@media(min-width:801px){
+ #about .journey-map-layout{
+  grid-template-columns:minmax(0,1.5fr) minmax(250px,.78fr);
+ }
+ #about .journey-map-intro{grid-column:2;grid-row:1;justify-self:start}
+ #about .journey-map-canvas{grid-column:1;grid-row:1;justify-self:start}
+}
+@media(min-width:801px) and (min-height:540px) and (prefers-reduced-motion:no-preference){
+ #experience[data-story-handoff] .experience-intro{
+  translate:calc(-70px * var(--handoff-out,0)) 0;
+  opacity:calc(1 - .94 * var(--handoff-out,0));
+ }
+ #about[data-story-handoff] .journey-map-canvas{
+  translate:calc(-66px * (1 - var(--handoff-in,1))) 0;
+  opacity:calc(.12 + .88 * var(--handoff-in,1));
+ }
+ #about[data-story-handoff] .journey-map-intro{
+  translate:calc(66px * (1 - var(--handoff-in,1))) 0;
+  opacity:calc(.12 + .88 * var(--handoff-in,1));
+ }
+ #about[data-story-handoff] .journey-map-pin::before{
+  opacity:calc(.45 + .35 * var(--handoff-in,1));
+ }
+}
+@media(max-width:800px){
+ #experience{padding-bottom:16px}
+ #about[data-mobile-journey=true]{
+  padding-top:22px;
+  background:radial-gradient(ellipse 110% 30vh at 28% 0%,#c44d1c35 0%,#8d290f22 40%,transparent 82%),#09090a;
+ }
+ #about .journey-map-layout{padding-top:24px}
+}
+@media(prefers-reduced-motion:reduce){
+ #experience .experience-intro,#about .journey-map-canvas,#about .journey-map-intro{translate:none!important;opacity:1!important}
+}
