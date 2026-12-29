@@ -35,10 +35,10 @@
 .journey-pin-photo[data-map-photo=rabat] {left:61%;top:8%}
 .journey-scroll[data-map-scroll=true] {height:220svh}
 .journey-scroll[data-map-scroll=true] .journey-map-pin {position:sticky;top:0;height:100svh;display:grid;align-items:center}
-.journey-scroll[data-map-scroll=true] .journey-map-layout {width:100%;padding-block:18px}
+.journey-scroll[data-map-scroll=true] .journey-map-layout {padding-block:18px}
 .journey-scroll[data-map-scroll=true] .journey-map-scroll-hint {display:flex}
-.journey-scroll[data-map-scroll=true] .journey-map-steps li {opacity:.5}
-.journey-scroll[data-map-scroll=true] .journey-map-steps li[data-visited=true] {opacity:.78}
+.journey-scroll[data-map-scroll=true] .journey-map-steps li {opacity:.66}
+.journey-scroll[data-map-scroll=true] .journey-map-steps li[data-visited=true] {opacity:.84}
 .journey-scroll[data-map-scroll=true] .journey-map-steps li[data-active=true] {opacity:1;border-top-color:#ff8d54b0}
 .journey-scroll[data-map-scroll=true] .cinema-node {opacity:.46}
 .journey-scroll[data-map-scroll=true] .cinema-node[data-visited=true] {opacity:.72}
@@ -52,7 +52,7 @@
  .journey-map-canvas {width:100%;justify-self:center}
  .journey-map-photos {position:relative;inset:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
  .journey-pin-photo[data-map-photo] {position:relative;inset:auto;width:100%;min-width:0;max-width:none;box-shadow:none}
- .journey-map-canvas .cinema-map {height:auto;aspect-ratio:560/435}
+ .about-cinema .journey-map-canvas .cinema-map {height:auto;bottom:auto;aspect-ratio:560/435}
  .journey-map-canvas {aspect-ratio:auto;padding-top:77.68%}
 }
 @media (prefers-reduced-motion:reduce) {
