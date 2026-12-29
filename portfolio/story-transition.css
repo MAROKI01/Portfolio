@@ -15,6 +15,7 @@
 }
 #about .journey-map-pin::before{
  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.8;
+ mask-image:linear-gradient(transparent,#000 23%,#000 82%,transparent);
  /* The warm, broad haze echoes the existing hero and footer rather than drawing a line. */
  background:
   radial-gradient(ellipse at 28% 35%,#c44d1c3d,transparent 58%),
@@ -29,16 +30,19 @@
  #about .journey-map-canvas{grid-column:1;grid-row:1;justify-self:start}
 }
 @media(min-width:801px) and (min-height:540px) and (prefers-reduced-motion:no-preference){
+ #experience:not([data-scroll-story=true]) .experience-row:last-child{
+  min-height:clamp(195px,27svh,285px);padding-block:clamp(18px,3svh,32px);
+ }
  #experience[data-story-handoff] .experience-intro{
   translate:calc(-70px * var(--handoff-out,0)) 0;
   opacity:calc(1 - .94 * var(--handoff-out,0));
  }
  #about[data-story-handoff] .journey-map-canvas{
-  translate:calc(-66px * (1 - var(--handoff-in,1))) 0;
+  translate:calc(-66px * (1 - var(--handoff-in,1))) calc(-90px * (1 - var(--handoff-in,1)));
   opacity:calc(.12 + .88 * var(--handoff-in,1));
  }
  #about[data-story-handoff] .journey-map-intro{
-  translate:calc(66px * (1 - var(--handoff-in,1))) 0;
+  translate:calc(66px * (1 - var(--handoff-in,1))) calc(-90px * (1 - var(--handoff-in,1)));
   opacity:calc(.12 + .88 * var(--handoff-in,1));
  }
  #about[data-story-handoff] .journey-map-pin::before{
