@@ -740,7 +740,7 @@ const viewer=$('#viewer'),img=$('#viewer-img'),caption=$('#viewer-caption');let 
  .footer-wordmark[data-weight-wave]>.weight-word{display:inline-flex;align-items:baseline;flex:none;white-space:nowrap}
  .weight-glyph{display:inline-grid;grid-template-columns:auto;grid-template-rows:auto;align-items:baseline;justify-items:center;vertical-align:baseline;min-width:0}
  .weight-glyph::before{content:attr(data-glyph);grid-area:1/1;visibility:hidden;font-weight:800;pointer-events:none}
- .weight-glyph>span{grid-area:1/1;font-weight:var(--glyph-weight,800);transition:font-weight .28s cubic-bezier(.2,.75,.25,1)}
+ .weight-glyph>span{grid-area:1/1;font-weight:var(--glyph-weight,600);-webkit-text-stroke:var(--glyph-stroke,0em) currentColor;transition:font-weight .22s cubic-bezier(.2,.75,.25,1),-webkit-text-stroke-width .22s cubic-bezier(.2,.75,.25,1)}
  @media(prefers-reduced-motion:reduce){.weight-glyph>span{transition:none}}
  `;
  document.head.append(style);
@@ -756,10 +756,36 @@ const viewer=$('#viewer'),img=$('#viewer-img'),caption=$('#viewer-caption');let 
   mark.dataset.weightWave='';
   mark.setAttribute('role','img');
   let frame=0,pointerX=0,pointerY=0,active=false;
-  const weight=(el,value)=>el.style.setProperty('--glyph-weight',String(Math.round(value)));
+  const weight=(el,value,stroke=0)=>{
+   el.style.setProperty('--glyph-weight',String(Math.round(value)));
+   el.style.setProperty('--glyph-stroke',stroke.toFixed(4)+'em');
+  };
+  // Fit the reserved maximum-width glyphs to the actual footer width.
+  // The desktop line fills the viewport; narrow screens keep two readable lines.
+  let lastWidth=0,lastStacked=null;
+  function fit(){
+   const available=mark.clientWidth;
+   const stacked=getComputedStyle(mark).flexDirection==='column';
+   if(!available)return;
+   mark.style.removeProperty('font-size');
+   const wordWidths=words.map(word=>word.getBoundingClientRect().width);
+   const gap=parseFloat(getComputedStyle(mark).columnGap)||0;
+   const measured=stacked?Math.max(...wordWidths):wordWidths.reduce((a,b)=>a+b,0)+gap*(words.length-1);
+   if(measured>0){
+    const size=parseFloat(getComputedStyle(mark).fontSize);
+    mark.style.fontSize=(size*available*.988/measured)+'px';
+   }
+   lastWidth=available;lastStacked=stacked;
+  }
+  const observer=new ResizeObserver(()=>{
+   if(mark.clientWidth!==lastWidth||(getComputedStyle(mark).flexDirection==='column')!==lastStacked)fit();
+  });
+  observer.observe(mark);
+  fit();
+  document.fonts.ready.then(fit);
   function idle(){
    active=false;cancelAnimationFrame(frame);frame=0;
-   letters.forEach(letter=>weight(letter,800));
+   letters.forEach(letter=>weight(letter,600));
   }
   function paint(){
    frame=0;
@@ -767,11 +793,17 @@ const viewer=$('#viewer'),img=$('#viewer-img'),caption=$('#viewer-caption');let 
    // Stable glyph bounds allow the wave to move without chasing layout shifts.
    const bounds=letters.map(el=>el.getBoundingClientRect());
    const nearest=bounds.reduce((best,r,i)=>Math.hypot(pointerX-r.left-r.width/2,pointerY-r.top-r.height/2)<best.d?{i,d:Math.hypot(pointerX-r.left-r.width/2,pointerY-r.top-r.height/2)}:best,{i:0,d:Infinity});
-   const near=bounds[nearest.i],radius=Math.max(near.height*.86,near.width*2.25);
+   const near=bounds[nearest.i],radius=Math.max(near.height*.95,near.width*2.6);
+   const profile=r=>{
+    const dx=(pointerX-r.left-r.width/2)/radius;
+    const dy=(pointerY-r.top-r.height/2)/Math.max(radius,r.height);
+    return Math.exp(-1.8*(dx*dx+dy*dy*.35));
+   };
+   const peak=Math.max(.001,profile(near));
    letters.forEach((letter,i)=>{
-    const r=bounds[i],dx=(pointerX-r.left-r.width/2)/radius,dy=(pointerY-r.top-r.height/2)/Math.max(radius,r.height);
-    const influence=Math.exp(-2.35*(dx*dx+dy*dy*.48));
-    weight(letter,220+580*influence);
+    const influence=Math.min(1,profile(bounds[i])/peak);
+    // Peak is heavier than the idle weight; the surrounding letters taper.
+    weight(letter,320+480*influence,.012*Math.pow(influence,3));
    });
   }
   mark.addEventListener('pointermove',e=>{
