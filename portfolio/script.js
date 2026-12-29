@@ -655,14 +655,14 @@ const viewer=$('#viewer'),img=$('#viewer-img'),caption=$('#viewer-caption');let 
 (()=>{
  const section=document.querySelector('.about-cinema');if(!section)return;
  const track=section.querySelector('[data-cinema-track]'),stage=section.querySelector('.cinema-stage');
- const scenes=[...section.querySelectorAll('[data-cinema-scene]')],camera=section.querySelector('[data-cinema-camera]'),spot=section.querySelector('[data-cinema-spotlight]'),nodes=[...section.querySelectorAll('[data-cinema-node]')],routes=[...section.querySelectorAll('[data-cinema-route]')];
+ const scenes=[...section.querySelectorAll('[data-cinema-scene]')],camera=section.querySelector('[data-cinema-camera]'),mapSvg=camera.closest('svg'),spot=section.querySelector('[data-cinema-spotlight]'),nodes=[...section.querySelectorAll('[data-cinema-node]')],routes=[...section.querySelectorAll('[data-cinema-route]')];
  const reduce=matchMedia('(prefers-reduced-motion: reduce)'),small=matchMedia('(max-width: 800px)');
- const clamp=n=>Math.min(1,Math.max(0,n)),ease=x=>{x=clamp(x);return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
+ const clamp=n=>Math.min(1,Math.max(0,n)),ease=x=>{x=clamp(x);return x*x*(3-2*x)};
  const edges=[0,.15,.38,.61,.84,1],coords=[null,[349.5,301.4],[232.8,311.5],[313.9,154.9],null];
  // The stable points are centered between the existing cinematic scene boundaries.
- const stops=[0,.265,.495,.725,1],duration=820,wheelQuiet=170;
- let raf=0,lastMode=null,lastP=-1,lastSmall=null,motionFrame=0,moving=false,near=true,listen=false;
- let lastWheel=-Infinity,wheelConsumed=false,touch=null;
+ const stops=[0,.265,.495,.725,1],duration=500,wheelQuiet=105;
+ let raf=0,lastMode=null,lastPhase=-1,motionFrame=0,moving=false,near=true,listen=false;
+ let lastWheel=-Infinity,lastDir=0,wheelConsumed=false,touch=null,forceCamera=true;
  function geometry(){
   const bounds=track.getBoundingClientRect(),distance=Math.max(1,bounds.height-stage.offsetHeight);
   return {start:scrollY+bounds.top,distance};
@@ -698,13 +698,14 @@ const viewer=$('#viewer'),img=$('#viewer-img'),caption=$('#viewer-caption');let 
  }
  function onWheel(e){
   if(e.ctrlKey||e.metaKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!e.deltaY||!enabled())return;
-  const now=performance.now();
+  const now=performance.now(),dir=Math.sign(e.deltaY);
   if(now-lastWheel>wheelQuiet)wheelConsumed=false;
-  lastWheel=now;
+  if(lastDir&&dir!==lastDir){cancelMove();wheelConsumed=false}
+  lastDir=dir;lastWheel=now;
   // Trackpads emit inertia after a swipe. Consume that burst without skipping chapters.
   if(moving||wheelConsumed){if(e.cancelable)e.preventDefault();return}
   const units=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;
-  const to=destination(Math.sign(e.deltaY),Math.abs(e.deltaY)*units);
+  const to=destination(dir,Math.abs(e.deltaY)*units);
   if(to===null||!e.cancelable)return;
   e.preventDefault();wheelConsumed=true;travel(to);
  }
@@ -732,7 +733,7 @@ const viewer=$('#viewer'),img=$('#viewer-img'),caption=$('#viewer-caption');let 
   e.preventDefault();if(!e.repeat)travel(to);
  }
  function inputListeners(on){if(listen===on)return;listen=on;if(on){addEventListener('wheel',onWheel,{passive:false});addEventListener('touchstart',onTouchStart,{passive:true});addEventListener('touchmove',onTouchMove,{passive:false})}else{removeEventListener('wheel',onWheel);removeEventListener('touchstart',onTouchStart);removeEventListener('touchmove',onTouchMove);touch=null}}
- if(typeof IntersectionObserver!=='undefined'){near=false;new IntersectionObserver(es=>{near=es[0].isIntersecting;inputListeners(near&&enabled());if(near)schedule()},{rootMargin:'105% 0px'}).observe(track)}else inputListeners(true);
+ if(typeof IntersectionObserver!=='undefined'){near=false;new IntersectionObserver(es=>{near=es[0].isIntersecting;section.dataset.cinemaNear=String(near);inputListeners(near&&enabled());if(near)schedule()},{rootMargin:'105% 0px'}).observe(track)}else inputListeners(true);
  addEventListener('touchend',()=>touch=null,{passive:true});
  addEventListener('touchcancel',()=>touch=null,{passive:true});
  addEventListener('keydown',onKey);
@@ -741,33 +742,44 @@ const viewer=$('#viewer'),img=$('#viewer-img'),caption=$('#viewer-caption');let 
  addEventListener('hashchange',cancelMove);
  function enabled(){return !reduce.matches&&!small.matches&&innerHeight>=520}
  function phase(p){let i=edges.findIndex((end,j)=>j>0&&p<end)-1;return i<0?4:i}
- function cam(i){const pos=coords[i],scale=pos?(small.matches?1.2:1.26):1;const aim=small.matches?[290,145]:[350,145];return pos?{s:scale,x:aim[0]-pos[0]*scale,y:aim[1]-pos[1]*scale,cx:pos[0],cy:pos[1],glow:1}:{s:1,x:0,y:0,cx:300,cy:220,glow:i===4?.4:.52}}
- function render(metrics=null){
-  if(raf)cancelAnimationFrame(raf);raf=0;const activeMode=enabled();if(lastMode!==activeMode)section.dataset.cinemaMotion=String(activeMode);
-  if(!activeMode){cancelMove();wheelConsumed=false;if(lastMode===false)return;camera.removeAttribute('transform');spot.setAttribute('opacity','0.65');scenes.forEach(x=>x.dataset.active='false');nodes.forEach(n=>n.dataset.active='false');lastMode=false;return}
-  const g=metrics&&typeof metrics==='object'?metrics:geometry(),p=clamp((scrollY-g.start)/g.distance),j=phase(p),fade=.055;
-  if(lastMode===true&&Math.abs(p-lastP)<.00005&&lastSmall===small.matches)return;lastP=p;lastSmall=small.matches;
-  section.dataset.cinemaPhase=scenes[j].dataset.cinemaScene;section.dataset.cinemaProgress=p.toFixed(4);
-  scenes.forEach((scene,i)=>{
-   if(lastMode===true&&i!==j&&scene.dataset.active==='false')return;
-   const alpha=i===j?Math.min(i===0?1:ease((p-edges[i])/fade),i===4?1:ease((edges[i+1]-p)/fade)):0;
-   const shift=i===j?(1-alpha)*((p-edges[i])<fade?18:-14):0;
-   if(scene.dataset.active!==String(i===j))scene.dataset.active=String(i===j);scene.style.setProperty('--scene-alpha',alpha.toFixed(4));scene.style.setProperty('--scene-shift',shift.toFixed(2)+'px');
-   scene.style.setProperty('--image-shift',((1-alpha)*18).toFixed(2)+'px');scene.style.setProperty('--image-scale',(1.015+(1-alpha)*.045).toFixed(3));
-  });
-  let first=j,second=j,u=0;
-  for(let i=1;i<edges.length-1;i++){const e=edges[i],radius=.065;if(p>=e-radius&&p<=e+radius){first=i-1;second=i;u=ease((p-e+radius)/(radius*2));break}}
-  const a=cam(first),b=cam(second);
-  const x=mix(a.x,b.x,u),y=mix(a.y,b.y,u),scale=mix(a.s,b.s,u);
-  camera.setAttribute('transform','translate('+x.toFixed(2)+' '+y.toFixed(2)+') scale('+scale.toFixed(4)+')');
-  spot.setAttribute('cx',mix(a.cx,b.cx,u).toFixed(2));spot.setAttribute('cy',mix(a.cy,b.cy,u).toFixed(2));spot.setAttribute('opacity',mix(a.glow,b.glow,u).toFixed(3));
-  const city=scenes[j].dataset.cinemaScene;
-  nodes.forEach(n=>{const current=n.dataset.cinemaNode===city;if(n.dataset.active!==String(current))n.dataset.active=String(current);n.style.setProperty('--node-opacity',String(j===4?1:j===0?.72:current?1:.34))});
-  routes.forEach((route,i)=>route.style.setProperty('--route-progress',ease((p-(i===0?.315:.545))/.12).toFixed(4)));
-  lastMode=true;
+ function cam(i){
+  const pos=coords[i],scale=pos?1.26:1,aim=[350,145];
+  return pos?{s:scale,x:aim[0]-pos[0]*scale,y:aim[1]-pos[1]*scale,cx:pos[0],cy:pos[1],glow:1}:{s:1,x:0,y:0,cx:300,cy:220,glow:i===4?.4:.52};
  }
- function schedule(){if(!raf&&(near||lastMode!==enabled()))raf=requestAnimationFrame(render)}
- function reconfigure(){if(typeof IntersectionObserver!=='undefined')inputListeners(near&&enabled());schedule()}
+ // Move the complete SVG as a cached composited layer, not individual vector paths
+ // and masks on every scroll frame. Account for the SVG's meet letterboxing.
+ function positionCamera(i){
+  const m=cam(i),w=mapSvg.clientWidth,h=mapSvg.clientHeight,f=Math.min(w/560,h/435);
+  if(!(f>0))return;
+  const ox=(w-560*f)/2,oy=(h-435*f)/2;
+  mapSvg.style.transform='translate3d('+((m.x*f+(1-m.s)*ox).toFixed(2))+'px,'+((m.y*f+(1-m.s)*oy).toFixed(2))+'px,0) scale('+m.s+')';
+  spot.setAttribute('cx',String(m.cx));spot.setAttribute('cy',String(m.cy));spot.setAttribute('opacity',String(m.glow));
+ }
+ function render(metrics=null){
+  if(raf)cancelAnimationFrame(raf);raf=0;
+  const activeMode=enabled();
+  if(lastMode!==activeMode)section.dataset.cinemaMotion=String(activeMode);
+  if(!activeMode){
+   cancelMove();wheelConsumed=false;
+   if(lastMode===false)return;
+   camera.removeAttribute('transform');mapSvg.style.removeProperty('transform');spot.setAttribute('opacity','0.65');
+   scenes.forEach(s=>{s.dataset.active='false'});nodes.forEach(n=>{n.dataset.active='false'});lastMode=false;lastPhase=-1;forceCamera=true;return;
+  }
+  const g=metrics&&typeof metrics==='object'?metrics:geometry(),p=clamp((scrollY-g.start)/g.distance),i=phase(p);
+  // The same chapter costs no DOM writes; CSS handles the scene and camera transitions.
+  if(lastMode===true&&i===lastPhase&&!forceCamera)return;
+  if(lastMode!==true||i!==lastPhase){
+   section.dataset.cinemaPhase=scenes[i].dataset.cinemaScene;
+   scenes.forEach((scene,k)=>{const active=String(k===i);if(scene.dataset.active!==active)scene.dataset.active=active});
+   const city=scenes[i].dataset.cinemaScene;
+   nodes.forEach(n=>{const active=n.dataset.cinemaNode===city;n.dataset.active=String(active);n.style.setProperty('--node-opacity',String(i===4?1:i===0?.72:active?1:.34))});
+   routes.forEach((route,k)=>route.style.setProperty('--route-progress',String(i>=k+2?1:0)));
+  }
+  positionCamera(i);
+  lastPhase=i;forceCamera=false;lastMode=true;
+ }
+ function schedule(){if(!raf&&!moving&&(near||lastMode!==enabled()))raf=requestAnimationFrame(render)}
+ function reconfigure(){forceCamera=true;if(typeof IntersectionObserver!=='undefined')inputListeners(near&&enabled());if(moving)cancelMove();schedule()}
  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',reconfigure,{passive:true});reduce.addEventListener('change',reconfigure);small.addEventListener('change',reconfigure);render();
 })();
 

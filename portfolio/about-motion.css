@@ -1,0 +1,26 @@
+/* Light desktop About transitions: only scene boundaries trigger updates. */
+.about-cinema[data-cinema-motion=true] .cinema-map > svg {
+  transform-origin:0 0; transition:transform .5s cubic-bezier(.2,.76,.25,1);
+}
+.about-cinema[data-cinema-motion=true][data-cinema-near=true] .cinema-map > svg {will-change:transform}
+.about-cinema[data-cinema-motion=true] .cinema-scene {
+  opacity:0; visibility:hidden;
+  transition:opacity .28s ease, visibility 0s .28s;
+}
+.about-cinema[data-cinema-motion=true] .cinema-scene[data-active=true] {
+  opacity:1; visibility:visible;
+  transition:opacity .28s ease, visibility 0s;
+}
+.about-cinema[data-cinema-motion=true] .cinema-copy,
+.about-cinema[data-cinema-motion=true] .cinema-image {
+  transform:translate3d(0,12px,0); transition:transform .4s cubic-bezier(.2,.76,.25,1);
+}
+.about-cinema[data-cinema-motion=true] .cinema-scene[data-active=true] .cinema-copy,
+.about-cinema[data-cinema-motion=true] .cinema-scene[data-active=true] .cinema-image {
+  transform:translate3d(0,0,0);
+}
+.about-cinema[data-cinema-motion=true] .cinema-route {filter:none}
+@media(prefers-reduced-motion:reduce){
+  .about-cinema .cinema-map>svg,.about-cinema .cinema-scene,
+  .about-cinema .cinema-copy,.about-cinema .cinema-image{transition:none!important}
+}
