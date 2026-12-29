@@ -651,138 +651,40 @@ const viewer=$('#viewer'),img=$('#viewer-img'),caption=$('#viewer-caption');let 
  render();
 })();
 
-// Full-bleed About: natural scroll outside, one reversible chapter per deliberate gesture inside.
+// A single stationary map. Native scrolling chooses the chapter; no captured
+// wheel/touch input, programmatic scrolling, moving camera or per-frame SVG work.
 (()=>{
- const section=document.querySelector('.about-cinema');if(!section)return;
- const track=section.querySelector('[data-cinema-track]'),stage=section.querySelector('.cinema-stage');
- const scenes=[...section.querySelectorAll('[data-cinema-scene]')],camera=section.querySelector('[data-cinema-camera]'),mapSvg=camera.closest('svg'),spot=section.querySelector('[data-cinema-spotlight]'),nodes=[...section.querySelectorAll('[data-cinema-node]')],routes=[...section.querySelectorAll('[data-cinema-route]')];
- const reduce=matchMedia('(prefers-reduced-motion: reduce)'),small=matchMedia('(max-width: 800px)');
- const clamp=n=>Math.min(1,Math.max(0,n)),ease=x=>{x=clamp(x);return x*x*(3-2*x)};
- const edges=[0,.15,.38,.61,.84,1],coords=[null,[349.5,301.4],[232.8,311.5],[313.9,154.9],null];
- // The stable points are centered between the existing cinematic scene boundaries.
- const stops=[0,.265,.495,.725,1],duration=500,wheelQuiet=105;
- let raf=0,lastMode=null,lastPhase=-1,motionFrame=0,moving=false,near=true,listen=false;
- let lastWheel=-Infinity,lastDir=0,wheelConsumed=false,touch=null,forceCamera=true;
- function geometry(){
-  const bounds=track.getBoundingClientRect(),distance=Math.max(1,bounds.height-stage.offsetHeight);
-  return {start:scrollY+bounds.top,distance};
+ const track=document.querySelector('[data-map-journey]');if(!track)return;
+ const pin=track.querySelector('.journey-map-pin'),keys=['beni','benguerir','rabat'];
+ const nodes=[...track.querySelectorAll('[data-cinema-node]')],routes=[...track.querySelectorAll('[data-cinema-route]')];
+ const steps=[...track.querySelectorAll('[data-map-step]')],photos=[...track.querySelectorAll('[data-map-photo]')];
+ const mode=matchMedia('(min-width:801px) and (min-height:540px) and (prefers-reduced-motion:no-preference)');
+ let current=null,raf=0,near=true;
+ function show(index){
+  if(current===index)return;current=index;
+  track.dataset.activeCity=index<0?'intro':keys[index];
+  nodes.forEach(n=>{const k=keys.indexOf(n.dataset.cinemaNode);n.dataset.active=String(k===index);n.dataset.visited=String(k<=index)});
+  routes.forEach((r,k)=>r.dataset.shown=String(index>=k+1));
+  steps.forEach((s,k)=>{s.dataset.active=String(k===index);s.dataset.visited=String(k<=index);if(k===index)s.setAttribute('aria-current','step');else s.removeAttribute('aria-current')});
+  photos.forEach((p,k)=>{p.dataset.active=String(k===index)});
  }
- function cancelMove(){if(motionFrame)cancelAnimationFrame(motionFrame);motionFrame=0;moving=false}
- function destination(dir,amount){
-  if(!enabled()||lastMode!==true)return null;
-  const {start,distance}=geometry(),end=start+distance,y=scrollY,tolerance=3;
-  if(dir>0&&y<start-tolerance)return y+amount>=start-tolerance?start:null;
-  if(dir<0&&y>end+tolerance)return y-amount<=end+tolerance?end:null;
-  if(y<start-tolerance||y>end+tolerance)return null;
-  const positions=stops.map(p=>start+p*distance);
-  if(dir>0)return positions.find(pos=>pos>y+tolerance)??null;
-  return positions.slice().reverse().find(pos=>pos<y-tolerance)??null;
+ function render(){
+  raf=0;if(!mode.matches)return;
+  const r=track.getBoundingClientRect(),distance=Math.max(1,r.height-pin.offsetHeight);
+  const progress=Math.max(0,Math.min(1,-r.top/distance));
+  show(progress<.07?-1:progress<.37?0:progress<.67?1:2);
  }
- function travel(to){
-  cancelMove();
-  const from=scrollY,delta=to-from;
-  if(Math.abs(delta)<2)return;
-  moving=true;
-  let begin=null;const metrics=geometry();
-  function step(now){
-   if(!enabled()){cancelMove();return}
-   if(begin===null)begin=now;
-   const progress=clamp((now-begin)/duration);
-   window.scrollTo({top:from+delta*ease(progress),behavior:'instant'});
-   // One renderer per animation frame; the scroll event coalesces into it.
-   render(metrics);
-   if(progress<1)motionFrame=requestAnimationFrame(step);
-   else {motionFrame=0;moving=false}
-  }
-  motionFrame=requestAnimationFrame(step);
+ function schedule(){if(mode.matches&&near&&!raf)raf=requestAnimationFrame(render)}
+ function configure(){
+  track.dataset.mapScroll=String(mode.matches);
+  current=null;if(mode.matches)render();else{show(2);nodes.forEach(n=>n.dataset.active='false');steps.forEach(s=>s.removeAttribute('aria-current'))}
  }
- function onWheel(e){
-  if(e.ctrlKey||e.metaKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!e.deltaY||!enabled())return;
-  const now=performance.now(),dir=Math.sign(e.deltaY);
-  if(now-lastWheel>wheelQuiet)wheelConsumed=false;
-  if(lastDir&&dir!==lastDir){cancelMove();wheelConsumed=false}
-  lastDir=dir;lastWheel=now;
-  // Trackpads emit inertia after a swipe. Consume that burst without skipping chapters.
-  if(moving||wheelConsumed){if(e.cancelable)e.preventDefault();return}
-  const units=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;
-  const to=destination(dir,Math.abs(e.deltaY)*units);
-  if(to===null||!e.cancelable)return;
-  e.preventDefault();wheelConsumed=true;travel(to);
+ if('IntersectionObserver'in window){
+  const observer=new IntersectionObserver(entries=>{near=entries[0].isIntersecting;if(near)schedule()},{rootMargin:'100% 0px'});
+  observer.observe(track);
  }
- function onTouchStart(e){
-  if(e.touches.length!==1){touch=null;return}
-  touch={x:e.touches[0].clientX,y:e.touches[0].clientY,consumed:false};
- }
- function onTouchMove(e){
-  if(!touch||e.touches.length!==1||!enabled()||!e.cancelable)return;
-  const dx=touch.x-e.touches[0].clientX,dy=touch.y-e.touches[0].clientY;
-  if(touch.consumed||moving){e.preventDefault();touch.consumed=true;return}
-  if(Math.abs(dy)<10||Math.abs(dx)>Math.abs(dy))return;
-  const to=destination(Math.sign(dy),Math.abs(dy));
-  if(to===null)return;
-  e.preventDefault();touch.consumed=true;travel(to);
- }
- function onKey(e){
-  if(!enabled()||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.target?.closest?.('input,textarea,select,button,a,summary,[contenteditable=true]'))return;
-  if(e.key==='Home'||e.key==='End'){cancelMove();return}
-  const dir=e.key==='ArrowDown'||e.key==='PageDown'||(e.key===' '&&!e.shiftKey)?1:e.key==='ArrowUp'||e.key==='PageUp'||(e.key===' '&&e.shiftKey)?-1:0;
-  if(!dir)return;
-  if(moving){e.preventDefault();return}
-  const to=destination(dir,e.key.startsWith('Arrow')?48:innerHeight*.9);
-  if(to===null)return;
-  e.preventDefault();if(!e.repeat)travel(to);
- }
- function inputListeners(on){if(listen===on)return;listen=on;if(on){addEventListener('wheel',onWheel,{passive:false});addEventListener('touchstart',onTouchStart,{passive:true});addEventListener('touchmove',onTouchMove,{passive:false})}else{removeEventListener('wheel',onWheel);removeEventListener('touchstart',onTouchStart);removeEventListener('touchmove',onTouchMove);touch=null}}
- if(typeof IntersectionObserver!=='undefined'){near=false;new IntersectionObserver(es=>{near=es[0].isIntersecting;section.dataset.cinemaNear=String(near);inputListeners(near&&enabled());if(near)schedule()},{rootMargin:'105% 0px'}).observe(track)}else inputListeners(true);
- addEventListener('touchend',()=>touch=null,{passive:true});
- addEventListener('touchcancel',()=>touch=null,{passive:true});
- addEventListener('keydown',onKey);
- // Explicit navigation and scrollbar drags always remain available.
- addEventListener('pointerdown',e=>{if(moving&&e.pointerType==='mouse')cancelMove()},{passive:true});
- addEventListener('hashchange',cancelMove);
- function enabled(){return !reduce.matches&&!small.matches&&innerHeight>=520}
- function phase(p){let i=edges.findIndex((end,j)=>j>0&&p<end)-1;return i<0?4:i}
- function cam(i){
-  const pos=coords[i],scale=pos?1.26:1,aim=[350,145];
-  return pos?{s:scale,x:aim[0]-pos[0]*scale,y:aim[1]-pos[1]*scale,cx:pos[0],cy:pos[1],glow:1}:{s:1,x:0,y:0,cx:300,cy:220,glow:i===4?.4:.52};
- }
- // Move the complete SVG as a cached composited layer, not individual vector paths
- // and masks on every scroll frame. Account for the SVG's meet letterboxing.
- function positionCamera(i){
-  const m=cam(i),w=mapSvg.clientWidth,h=mapSvg.clientHeight,f=Math.min(w/560,h/435);
-  if(!(f>0))return;
-  const ox=(w-560*f)/2,oy=(h-435*f)/2;
-  mapSvg.style.transform='translate3d('+((m.x*f+(1-m.s)*ox).toFixed(2))+'px,'+((m.y*f+(1-m.s)*oy).toFixed(2))+'px,0) scale('+m.s+')';
-  spot.setAttribute('cx',String(m.cx));spot.setAttribute('cy',String(m.cy));spot.setAttribute('opacity',String(m.glow));
- }
- function render(metrics=null){
-  if(raf)cancelAnimationFrame(raf);raf=0;
-  const activeMode=enabled();
-  if(lastMode!==activeMode)section.dataset.cinemaMotion=String(activeMode);
-  if(!activeMode){
-   cancelMove();wheelConsumed=false;
-   if(lastMode===false)return;
-   camera.removeAttribute('transform');mapSvg.style.removeProperty('transform');spot.setAttribute('opacity','0.65');
-   scenes.forEach(s=>{s.dataset.active='false'});nodes.forEach(n=>{n.dataset.active='false'});lastMode=false;lastPhase=-1;forceCamera=true;return;
-  }
-  const g=metrics&&typeof metrics==='object'?metrics:geometry(),p=clamp((scrollY-g.start)/g.distance),i=phase(p);
-  // The same chapter costs no DOM writes; CSS handles the scene and camera transitions.
-  if(lastMode===true&&i===lastPhase&&!forceCamera)return;
-  if(lastMode!==true||i!==lastPhase){
-   section.dataset.cinemaPhase=scenes[i].dataset.cinemaScene;
-   scenes.forEach((scene,k)=>{const active=String(k===i);if(scene.dataset.active!==active)scene.dataset.active=active});
-   const city=scenes[i].dataset.cinemaScene;
-   nodes.forEach(n=>{const active=n.dataset.cinemaNode===city;n.dataset.active=String(active);n.style.setProperty('--node-opacity',String(i===4?1:i===0?.72:active?1:.34))});
-   routes.forEach((route,k)=>route.style.setProperty('--route-progress',String(i>=k+2?1:0)));
-  }
-  positionCamera(i);
-  lastPhase=i;forceCamera=false;lastMode=true;
- }
- function schedule(){if(!raf&&!moving&&(near||lastMode!==enabled()))raf=requestAnimationFrame(render)}
- function reconfigure(){forceCamera=true;if(typeof IntersectionObserver!=='undefined')inputListeners(near&&enabled());if(moving)cancelMove();schedule()}
- addEventListener('scroll',schedule,{passive:true});addEventListener('resize',reconfigure,{passive:true});reduce.addEventListener('change',reconfigure);small.addEventListener('change',reconfigure);render();
+ addEventListener('scroll',schedule,{passive:true});addEventListener('resize',configure,{passive:true});mode.addEventListener('change',configure);configure();
 })();
-
 
 // Fine-pointer signature cursor: one transform per frame, no trail or touch override.
 (()=>{
