@@ -75,3 +75,11 @@
  .home-page .layered-hero .hero h1>.hero-word{overflow:visible}
  .home-page .layered-hero .hero h1 .hero-glyph{animation:none!important;transform:none!important;opacity:1!important}
 }
+
+/* Slightly larger portrait; anchor to the same baseline and keep both photo layers aligned. */
+.home-page .layered-hero .hero-stage .portrait picture img{
+ transform:scale(1.08);transform-origin:50% 100%;
+}
+@media(max-width:720px){
+ .home-page .layered-hero .hero-stage .portrait picture img{transform:scale(1.045)}
+}
