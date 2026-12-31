@@ -57,7 +57,7 @@
  async function loadCase(a,version){
   if(!a)return;
   const url=new URL(a.href,location.href);
-  if(url.origin!==location.origin||!/(nabra|npcs|devup|vision|inception)\.html$/.test(url.pathname))return;
+  if(url.origin!==location.origin||!/(nabra|npcs|devup|vision|inception|dikrcursor)\.html$/.test(url.pathname))return;
   const controller=new AbortController();loadController=controller;
   try{
    const response=await fetch(url.href,{signal:controller.signal});

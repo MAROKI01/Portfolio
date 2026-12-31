@@ -94,6 +94,11 @@
       "source": "/about",
       "destination": "/#about",
       "permanent": false
+    },
+    {
+      "source": "/project/dikrcursor",
+      "destination": "/dikrcursor.html",
+      "permanent": false
     }
   ]
 }
