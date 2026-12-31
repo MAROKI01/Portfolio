@@ -11,3 +11,11 @@ The previous React implementation remains in Git history and in the legacy `src/
 Photograph and map attributions appear in the About section and `portfolio/assets/licenses/story-photographs.txt`. Other component/icon/font notices are included in the source.
 
 Component attribution: [Rare UI](https://rareui.com/) and [Lightswind UI](https://lightswind.com/) are credited for applicable free components; see the included notices. Other motion effects are independently authored.
+
+### Public GitHub activity
+The home page has a compact, non-sticky activity strip. `api/github-activity.js` reads
+MAROKI01's public events with a shared 30-minute cache and filters out private,
+unrelated and routine portfolio/merge/maintenance changes. A static recent
+snapshot is used temporarily if GitHub is unavailable; otherwise the bar links
+to the public profile. No credentials or tokens are needed. Run
+`node --test tests/github-activity.test.js` to test filtering and error handling.
