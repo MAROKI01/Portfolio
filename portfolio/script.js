@@ -323,7 +323,7 @@ const viewer=$('#viewer'),img=$('#viewer-img'),caption=$('#viewer-caption');let 
  const fine=matchMedia('(hover:hover) and (pointer:fine)');const enabled=()=>fine.matches&&!reduce.matches&&innerWidth>720;
  // One hero photograph, rendered as grayscale plus a masked, warm true-color copy.
  const portrait=$('.portrait'), basePhoto=portrait?.querySelector('picture');
- if(portrait&&basePhoto&&fine.matches&&innerWidth>720){
+ if(portrait&&basePhoto&&!portrait.closest(".spotlight-hero")&&fine.matches&&innerWidth>720){
   const layer=basePhoto.cloneNode(true);layer.classList.add('portrait-color');layer.setAttribute('aria-hidden','true');
   const duplicate=layer.querySelector('img');duplicate.alt='';duplicate.removeAttribute('fetchpriority');portrait.append(layer);const entryLight=document.createElement('span');entryLight.className='portrait-entry-light';entryLight.setAttribute('aria-hidden','true');portrait.append(entryLight);
   let frame=0,x=0,y=0,portraitBounds=null;
