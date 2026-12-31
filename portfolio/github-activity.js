@@ -32,13 +32,20 @@
     items=candidates;index=0;show(true);return true;
   }
   next.addEventListener('click',()=>{if(items.length>1){index=(index+1)%items.length;show(true);}});
-  // Start with verified static snapshot, then refresh without delaying hero rendering.
+  // Cached public data refresh never delays hero rendering or requires credentials.
+  const key='nt-public-github-activity-v1', TTL=30*60*1000;
   const load=async(url)=>{const res=await fetch(url,{signal:AbortSignal.timeout(11000)});if(!res.ok)throw Error('unavailable');return res.json();};
   (async()=>{
+    try {
+      const cached=JSON.parse(localStorage.getItem(key)||'null');
+      if(cached && Date.now()-Date.parse(cached.checkedAt)<TTL && apply(cached))return;
+    } catch {}
     try { const snapshot=await load('/github-activity.json');if(Date.now()-Date.parse(snapshot.checkedAt)<172800000)apply(snapshot); } catch {}
     try {
-      const live=await load('/api/github-activity');
-      if (!apply(live) && !items.length) link.href=profile;
-    } catch { /* static snapshot or neutral GitHub profile link remains usable */ }
+      const {getActivity}=await import('./github-activity-data.js');
+      const live=await getActivity();
+      if(apply(live)) {try{localStorage.setItem(key,JSON.stringify(live));}catch{}}
+      else if(!items.length)link.href=profile;
+    } catch { /* verified short-lived snapshot or neutral GitHub profile link remains usable */ }
   })();
 })();

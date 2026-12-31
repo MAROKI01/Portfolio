@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {getActivity} from '../lib/github-activity.js';
+import {getActivity} from '../portfolio/github-activity-data.js';
 const owner='MAROKI01', sha='a'.repeat(40), date='2026-12-31T12:00:00Z';
 const event=(type,repo,payload={},extra={})=>({type,repo:{name:repo},public:true,actor:{login:owner},created_at:date,payload,...extra});
 test('filters private, noisy and unrelated events; validates authorship and precise links',async()=>{

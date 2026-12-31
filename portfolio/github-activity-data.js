@@ -9,7 +9,7 @@ const sameUser = value => String(value || '').toLowerCase() === USER;
 
 async function github(path, fetcher) {
   const response = await fetcher('https://api.github.com' + path, {
-    headers: {Accept:'application/vnd.github+json', 'User-Agent':'Noureddine-Portfolio-Public-Activity'},
+    headers: {Accept:'application/vnd.github+json'},
     signal: AbortSignal.timeout(4500)
   });
   if (!response.ok) throw new Error('GitHub response ' + response.status);

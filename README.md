@@ -13,8 +13,8 @@ Photograph and map attributions appear in the About section and `portfolio/asset
 Component attribution: [Rare UI](https://rareui.com/) and [Lightswind UI](https://lightswind.com/) are credited for applicable free components; see the included notices. Other motion effects are independently authored.
 
 ### Public GitHub activity
-The home page has a compact, non-sticky activity strip. `api/github-activity.js` reads
-MAROKI01's public events with a shared 30-minute cache and filters out private,
+The home page has a compact, non-sticky activity strip. It reads MAROKI01's
+public GitHub events with a 30-minute browser cache, filtering private,
 unrelated and routine portfolio/merge/maintenance changes. A static recent
 snapshot is used temporarily if GitHub is unavailable; otherwise the bar links
 to the public profile. No credentials or tokens are needed. Run
