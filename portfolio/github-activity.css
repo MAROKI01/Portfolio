@@ -1,26 +1,39 @@
-/* GitHub activity: light, compact and part of the opening composition only. */
+/* Github activity: non-sticky, compact, never competes with the hero. */
 .home-page { --activity-height:32px; }
 .github-activity {
   position:absolute; inset:0 0 auto; z-index:52; height:var(--activity-height);
   color:#e7ded7; font-size:12px; line-height:1.25;
   background:linear-gradient(90deg,#100d0ef5,#22130ff5 70%,#3a180ef5);
-  border-bottom:1px solid #ff8c4930;
+  border-bottom:1px solid #ff8c4930; overflow:hidden; isolation:isolate;
 }
+/* One light pass per activity change; no permanent repainting effect. */
+.github-activity::before { content:""; position:absolute; z-index:-1; inset:0; width:42%; pointer-events:none; background:linear-gradient(90deg,transparent,#ff782f15,#ffb06e32,transparent); transform:translateX(-110%); opacity:0; }
+.github-activity[data-sweep]::before { animation:activity-sweep .85s cubic-bezier(.22,.61,.36,1) both; }
+@keyframes activity-sweep {0%{transform:translateX(-110%);opacity:0}25%{opacity:.9}90%{opacity:.7}100%{transform:translateX(245%);opacity:0}}
 .github-activity .activity-inner { width:min(1200px,calc(100% - 2 * var(--space))); height:100%; margin-inline:auto; display:flex; align-items:center; gap:12px; min-width:0; }
 .github-activity .activity-label { font-weight:740; color:#ffad76; display:flex; align-items:center; gap:7px; white-space:nowrap; flex:none; }
-.github-activity .activity-dot { width:6px; height:6px; background:#ff8d4d; border-radius:50%; box-shadow:0 0 9px #ff792f90; flex:none; }
+.github-activity .activity-signal { width:15px;height:15px;display:flex;gap:2px;align-items:center;justify-content:center;flex:none;color:#ff9b57; }
+.github-activity .activity-signal i { display:block;width:2.5px;height:10px;border-radius:5px;background:currentColor;transform:scaleY(.55);transform-origin:center;opacity:.8; }
+.github-activity .activity-signal i:nth-child(2) {height:15px;transform:scaleY(.8);opacity:1}
+.github-activity .activity-signal i:nth-child(3) {height:12px;transform:scaleY(.65)}
+.github-activity[data-active="true"] .activity-signal i { animation:activity-signal 1.4s ease-in-out infinite; }
+.github-activity[data-active="true"] .activity-signal i:nth-child(2) {animation-delay:-.30s}
+.github-activity[data-active="true"] .activity-signal i:nth-child(3) {animation-delay:-.62s}
+@keyframes activity-signal {0%,100%{transform:scaleY(.45);opacity:.65}50%{transform:scaleY(1);opacity:1}}
 .github-activity .activity-link { display:flex; align-items:center; flex:1; gap:8px; min-width:0; height:100%; color:#e7ded7; text-decoration:none; }
-.github-activity .activity-summary { min-width:0; flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.github-activity .activity-summary { min-width:0; flex:1; overflow:hidden; white-space:nowrap; line-height:1.25; height:1.25em; }
+.github-activity .activity-reel {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .github-activity .activity-name { font-weight:760; color:#fff3ea; }
 .github-activity .activity-date { flex:none; color:#b5a49b; font-variant-numeric:tabular-nums; }
 .github-activity .activity-cta { color:#ffad76; font-weight:720; flex:none; white-space:nowrap; display:flex; align-items:center; gap:5px; }
 .github-activity .activity-link:hover .activity-cta { color:#fff; }
 .github-activity .activity-link:focus-visible,.github-activity button:focus-visible { outline:2px solid #ff9b62; outline-offset:-2px; border-radius:4px; }
-.github-activity button { flex:none; display:grid; place-items:center; width:26px; height:28px; border:0; color:#e8bb9c; background:transparent; cursor:pointer; }
+.github-activity button { flex:none; display:grid; place-items:center; width:24px; height:28px; border:0; color:#e8bb9c; background:transparent; cursor:pointer; }
 .github-activity button[hidden] { display:none; }
 .github-activity button:hover { color:#fff; }
-.github-activity .activity-summary[data-enter] { animation:activity-appear .24s ease-out both; }
-@keyframes activity-appear { from {opacity:.25; transform:translateY(3px)} to {opacity:1;transform:translateY(0)} }
+.github-activity .activity-pause { margin-left:-7px; }
+.github-activity .activity-pause .play-glyph,.github-activity .activity-pause[aria-pressed="true"] .pause-glyph {display:none}
+.github-activity .activity-pause[aria-pressed="true"] .play-glyph {display:block}
 .home-page .site-head:not([data-scrolled=true]) { position:absolute; inset:var(--activity-height) 0 auto; }
 .home-page .layered-hero { --hero-nav:calc(76px + var(--activity-height)); }
 @media(max-width:720px) {
@@ -30,9 +43,13 @@
   .github-activity .activity-label { gap:5px; }
   .github-activity .activity-label-text { display:none; }
   .github-activity .activity-link { gap:6px; min-height:44px; }
-  .github-activity .activity-date,.github-activity .activity-cta-text,.github-activity button { display:none; }
+  .github-activity .activity-date,.github-activity .activity-cta-text,.github-activity .activity-advance { display:none; }
+  .github-activity .activity-pause {width:44px;height:44px;margin-left:-4px;}
   .github-activity .activity-cta svg { width:17px;height:17px; }
   .home-page .mobile-app-header { inset:var(--activity-height) 0 auto; }
   .home-page .layered-hero { --hero-nav:calc(48px + env(safe-area-inset-top,0px) + var(--activity-height)); }
 }
-@media(prefers-reduced-motion:reduce) {.github-activity .activity-summary[data-enter] {animation:none;}}
+@media(prefers-reduced-motion:reduce) {
+ .github-activity[data-sweep]::before,.github-activity[data-active="true"] .activity-signal i { animation:none; }
+ .github-activity .activity-pause {display:none}
+}
