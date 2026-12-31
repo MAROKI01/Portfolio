@@ -16,7 +16,7 @@
   function canRotate(){return items.length>1&&!paused&&!hovered&&!focused&&!reduced.matches&&visible()}
   function sync(){
     clearTimeout(timer);timer=0;
-    bar.dataset.active=String(visible()&&items.length>0&&!paused&&!hovered&&!focused&&!reduced.matches);
+    bar.dataset.active=String(visible()&&items.length>0&&!reduced.matches);
     if(canRotate()&&!transitioning)timer=setTimeout(()=>advance(false),INTERVAL);
   }
   function pauseState(){
