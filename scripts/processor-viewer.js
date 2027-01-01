@@ -42,6 +42,6 @@ export async function mountProcessor(host){
  button.addEventListener('click',()=>{paused=!paused;updateButton();sync()});
  document.addEventListener('visibilitychange',sync);
  for(const mq of [motion,desktop])mq.addEventListener('change',()=>{host.dataset.ready=String(!motion.matches&&desktop.matches&&!failed);button.hidden=motion.matches||!desktop.matches||failed;sync()});
- renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();failed=true;host.dataset.ready='false';button.hidden=true;sync()});
+ renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();failed=true;host.dataset.ready='false';button.hidden=true;sync();host.dispatchEvent(new CustomEvent('processor-context-lost'))});
  resize();host.dataset.ready=String(!motion.matches&&desktop.matches);button.hidden=motion.matches||!desktop.matches;sync();
 }
