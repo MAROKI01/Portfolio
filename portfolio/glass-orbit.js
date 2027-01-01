@@ -1,5 +1,5 @@
 // Each shape is an actual extruded glass mesh, ray-traced into a transparent turntable loop.
-// DOM orbit keeps the foreground portrait sharp, avoids loading a GPU renderer, and works on mobile.
+// The near semicircle passes in front of the chest; the far semicircle passes behind the portrait.
 const orbit=document.querySelector('[data-glass-orbit]');
 if(orbit){
  const names=['python','pytorch','langgraph','postgresql'];
@@ -12,15 +12,17 @@ if(orbit){
  const active=()=>visible&&!paused&&!reduce.matches&&!document.hidden&&!navigator.connection?.saveData;
  function layout(now=0){
     const {width:w,height:h}=bounds,large=desktop.matches;
-    // A single slow elliptical circuit; emblems move behind the head and shoulders.
-    const angle=now*2*Math.PI/27,rx=large?w*.422:w*.36,ry=large?h*.165:h*.075;
-    const centerX=w*.515,centerY=large?h*.268:h*.24;
+    // Full elliptical circuit around the portrait, with natural depth switching.
+    const angle=now*2*Math.PI/22,rx=large?w*.422:w*.37,ry=large?h*.205:h*.235;
+    const centerX=w*.515,centerY=large?h*.405:h*.51;
     const initial=[Math.PI*1.23,Math.PI*1.78,Math.PI*.77,Math.PI*.22];
     logos.forEach((el,i)=>{
       let a=initial[i]+angle;
-      if(!large){const offset=Math.sin(angle)*.23;a=i===0?Math.PI+offset:offset}
+      if(!large)a=(i===0?Math.PI*.84:Math.PI*1.84)+angle;
       const depth=.5+.5*Math.sin(a),x=centerX+rx*Math.cos(a),y=centerY+ry*Math.sin(a);
-      const scale=(.83+.19*depth)*(i===3?.92:1);
+      const scale=(.76+.36*depth)*(i===3?.92:1);
+      // Switch depth at the lateral points, where the object is beside the silhouette.
+      el.dataset.front=String(Math.sin(a)>0);
       const tilt=.09*Math.sin(a+1.1);
       el.style.transform='translate3d('+(x-base/2)+'px,'+(y-base/2)+'px,0) scale('+scale+') rotate('+tilt+'rad)';
     });

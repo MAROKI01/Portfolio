@@ -1,6 +1,8 @@
 /* Optical glass assets physically rendered in Blender. Portrait remains in front. */
-.hero-stage .glass-orbit{position:absolute;inset:0 -2% 0 -1%;overflow:visible;pointer-events:none;z-index:0}
+.hero-stage .glass-orbit{position:absolute;inset:0 -2% 0 -1%;overflow:visible;pointer-events:none;z-index:auto}
 .glass-logo{position:absolute;width:var(--orbit-size,145px);height:var(--orbit-size,145px);left:0;top:0;pointer-events:none;will-change:transform}
+.glass-logo{z-index:0}
+.glass-logo[data-front="true"]{z-index:2}
 .glass-logo img,.glass-logo video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;transition:opacity .4s ease}
 .glass-logo video{opacity:0}
 .glass-logo[data-playing="true"] img{opacity:0}
