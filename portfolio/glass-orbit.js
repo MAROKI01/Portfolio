@@ -13,14 +13,19 @@ if(orbit){
  function layout(now=0){
     const {width:w,height:h}=bounds,large=desktop.matches;
     // Full elliptical circuit around the portrait, with natural depth switching.
-    const angle=now*2*Math.PI/22,rx=large?w*.422:w*.37,ry=large?h*.205:h*.235;
-    const centerX=w*.515,centerY=large?h*.405:h*.51;
+    const angle=now*2*Math.PI/24,rx=large?w*.414:w*.355,ry=large?h*.27:h*.255;
+    const centerX=w*.515,centerY=large?h*.445:h*.52;
     const initial=[Math.PI*1.23,Math.PI*1.78,Math.PI*.77,Math.PI*.22];
     logos.forEach((el,i)=>{
       let a=initial[i]+angle;
       if(!large)a=(i===0?Math.PI*.84:Math.PI*1.84)+angle;
       const depth=.5+.5*Math.sin(a),x=centerX+rx*Math.cos(a),y=centerY+ry*Math.sin(a);
-      const scale=(.76+.36*depth)*(i===3?.92:1);
+      const sizeVariation=[.92,1.10,.76,.88][i];
+      const scale=(.68+.55*depth)*sizeVariation;
+      // Farther glass is smaller and slightly dimmer. Near glass has a subtle optical defocus.
+      const blur=large?(.1+.65*Math.pow(depth,2)):(.08+.4*Math.pow(depth,2));
+      el.style.filter='blur('+blur.toFixed(2)+'px)';
+      el.style.opacity=(.72+.28*depth).toFixed(3);
       // Switch depth at the lateral points, where the object is beside the silhouette.
       el.dataset.front=String(Math.sin(a)>0);
       const tilt=.09*Math.sin(a+1.1);
@@ -38,7 +43,8 @@ if(orbit){
     const el=logos[i],v=document.createElement('video');
     if(!v.canPlayType('video/webm; codecs="vp9"'))return;
     v.muted=true;v.loop=true;v.playsInline=true;v.preload='metadata';v.setAttribute('aria-hidden','true');
-    v.src='assets/glass-orbit/'+names[i]+'.webm?v=3';el.append(v);videos.set(i,v);
+    v.src='assets/glass-orbit/'+names[i]+'.webm?v=4';el.append(v);videos.set(i,v);
+    v.addEventListener('loadedmetadata',()=>{if(Number.isFinite(v.duration)&&v.duration>0)v.currentTime=(i*.67)%v.duration},{once:true});
     v.addEventListener('playing',()=>el.dataset.playing='true');
     v.addEventListener('error',()=>{el.dataset.playing='false';v.remove();videos.delete(i)});
     if(active())v.play().catch(()=>{})
