@@ -1,0 +1,26 @@
+/* Optical glass assets physically rendered in Blender. Portrait remains in front. */
+.hero-stage .glass-orbit{position:absolute;inset:0 -2% 0 -1%;overflow:visible;pointer-events:none;z-index:0}
+.glass-logo{position:absolute;width:var(--orbit-size,145px);height:var(--orbit-size,145px);left:0;top:0;pointer-events:none;will-change:transform}
+.glass-logo img,.glass-logo video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;transition:opacity .4s ease}
+.glass-logo video{opacity:0}
+.glass-logo[data-playing="true"] img{opacity:0}
+.glass-logo[data-playing="true"] video{opacity:1}
+.glass-logo-python{left:18%;top:18%;transform:translate(-50%,-50%)}
+.glass-logo-pytorch{left:86%;top:18%;transform:translate(-50%,-50%)}
+.glass-logo-langgraph{left:17%;top:41%;transform:translate(-50%,-50%)}
+.glass-logo-postgresql{left:86%;top:41%;transform:translate(-50%,-50%)}
+.glass-orbit-motion{position:absolute;z-index:3;right:7px;top:14px;width:31px;height:31px;border-radius:50%;background:#15100d80;color:#f7d8bd;border:1px solid #ffe6ca38;display:grid;place-items:center;opacity:.48;cursor:pointer;transition:opacity .2s;pointer-events:auto}
+.glass-orbit-motion[hidden]{display:none}
+.glass-orbit-motion:hover,.glass-orbit-motion:focus-visible{opacity:1}
+.glass-orbit-motion:focus-visible{outline:2px solid #ffbf8b;outline-offset:3px}
+.glass-orbit-motion svg{width:16px;height:16px}
+.glass-orbit-motion .glass-play,.glass-orbit-motion[aria-pressed="true"] .glass-pause{display:none}
+.glass-orbit-motion[aria-pressed="true"] .glass-play{display:block}
+@media(max-width:720px){
+ .hero-stage .glass-orbit{inset:0}
+ .glass-logo{width:var(--orbit-size,104px);height:var(--orbit-size,104px)}
+ .glass-logo-langgraph,.glass-logo-postgresql{display:none}
+ .glass-logo-python{left:10%;top:20%}.glass-logo-pytorch{left:90%;top:20%}
+ .glass-orbit-motion{top:8px;right:6px;width:28px;height:28px}
+}
+@media(prefers-reduced-motion:reduce){.glass-orbit-motion{display:none!important}.glass-logo img{opacity:1!important}.glass-logo video{opacity:0!important}}
