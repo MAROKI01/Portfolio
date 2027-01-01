@@ -38,7 +38,7 @@ if(orbit){
     const el=logos[i],v=document.createElement('video');
     if(!v.canPlayType('video/webm; codecs="vp9"'))return;
     v.muted=true;v.loop=true;v.playsInline=true;v.preload='metadata';v.setAttribute('aria-hidden','true');
-    v.src='assets/glass-orbit/'+names[i]+'.webm';el.append(v);videos.set(i,v);
+    v.src='assets/glass-orbit/'+names[i]+'.webm?v=3';el.append(v);videos.set(i,v);
     v.addEventListener('playing',()=>el.dataset.playing='true');
     v.addEventListener('error',()=>{el.dataset.playing='false';v.remove();videos.delete(i)});
     if(active())v.play().catch(()=>{})
