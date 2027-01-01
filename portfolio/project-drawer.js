@@ -57,7 +57,7 @@
  async function loadCase(a,version){
   if(!a)return;
   const url=new URL(a.href,location.href);
-  if(url.origin!==location.origin||!/(nabra|npcs|devup|vision|inception|dikrcursor)\.html$/.test(url.pathname))return;
+  if(url.origin!==location.origin||!/^\/(?:nabra|npcs|devup|vision|inception|dikrcursor|project-[a-z-]+)\.html$/.test(url.pathname))return;
   const controller=new AbortController();loadController=controller;
   try{
    const response=await fetch(url.href,{signal:controller.signal});
@@ -100,7 +100,7 @@
   const tabs=[...home.querySelectorAll('[data-showcase-tab]')],panels=[...home.querySelectorAll('[data-showcase-panel]')];
   function openPanel(panel,tab,trigger){
    const proof=panel.querySelectorAll('.showcase-proof dd'),media=panel.querySelector('.showcase-visual');
-   open({title:text(tab.querySelector('strong')),meta:text(panel.querySelector('.showcase-category')),summary:text(panel.querySelector('.showcase-problem')),contribution:text(proof[0]),result:text(proof[1]),stack:text(panel.querySelector('.showcase-stack')),image:media.querySelector('img').src,caption:text(media.querySelector('figcaption')),kind:'Project screenshot',link:panel.querySelector('.showcase-link')},trigger)
+   open({title:text(tab.querySelector('strong')),meta:text(panel.querySelector('.showcase-category')),summary:text(panel.querySelector('.showcase-problem')),contribution:text(proof[0]),result:text(proof[1]),stack:text(panel.querySelector('.showcase-stack')),image:media.querySelector('img').src,caption:text(media.querySelector('figcaption')),kind:'Editorial project cover',link:panel.querySelector('.showcase-link')},trigger)
   }
   tabs.forEach((tab,i)=>{
    const panel=panels.find(p=>p.dataset.showcasePanel===tab.dataset.showcaseTab);
@@ -108,8 +108,7 @@
    tab.setAttribute('aria-haspopup','dialog');
    tab.addEventListener('click',()=>openPanel(panel,tab,tab));
    const link=panel.querySelector('.showcase-link');
-   link.textContent='View project details';link.setAttribute('aria-haspopup','dialog');
-   link.addEventListener('click',e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();openPanel(panel,tab,link)});
+   // The labeled CTA navigates directly to the dedicated case-study page.
    panel.querySelector('.showcase-image')?.addEventListener('click',()=>openPanel(panel,tab,tab));
   })
  }

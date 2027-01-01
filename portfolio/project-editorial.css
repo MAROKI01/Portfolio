@@ -1,0 +1,37 @@
+/* Full-bleed editorial project covers; only project-facing surfaces are changed. */
+.showcase-image{aspect-ratio:8/5!important;padding:0!important;background:#0a0a0b!important;overflow:hidden;border-radius:15px!important;box-shadow:none!important;position:relative;isolation:isolate}
+.showcase-image img{width:100%!important;height:100%!important;display:block;object-fit:cover!important;object-position:center!important;mask-image:none!important;border-radius:0!important}
+.showcase-copy .showcase-proof,.showcase-copy .showcase-stack{display:none}
+.showcase-copy .showcase-problem{margin-bottom:5px!important;max-width:54ch}
+.showcase-copy .showcase-link{min-height:42px;display:inline-flex;align-items:center;gap:10px;color:#ff945c!important;background:transparent!important;border:0!important;padding:8px 0!important;border-radius:0!important;text-decoration:none}
+.showcase-copy .showcase-link span{transition:transform .22s ease}
+.showcase-copy .showcase-link:hover span,.showcase-copy .showcase-link:focus-visible span{transform:translate(3px,-3px)}
+.showcase-visual figcaption{font-size:.73rem!important;margin-top:7px!important}
+@media (min-width:801px){
+ .project-showcase{grid-template-columns:minmax(0,1.14fr) minmax(0,1fr)!important;gap:clamp(24px,3.2vw,48px)!important}
+ .showcase-tabs button{min-height:clamp(120px,10.4vw,154px)!important;padding-block:18px!important}
+ .showcase-tab-copy{gap:9px}
+ .showcase-panel{gap:12px!important}
+ .showcase-copy{padding:0!important}
+ .showcase-copy h3{font-size:clamp(1.44rem,1.9vw,1.95rem)!important}
+}
+@media (prefers-reduced-motion:no-preference){
+ .showcase-panel[data-reveal=true] .showcase-image{animation:editorial-cover-in .46s cubic-bezier(.2,.75,.2,1) both!important}
+ @keyframes editorial-cover-in{from{opacity:.35;clip-path:inset(0 10% 0 0);transform:translateX(8px)}to{opacity:1;clip-path:inset(0);transform:none}}
+}
+@media (prefers-reduced-motion:reduce){.showcase-image,.showcase-link span{animation:none!important;transition:none!important}}
+.case-hero.editorial-cover{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;max-width:min(100%,1200px)!important;overflow:visible}
+.case-hero.editorial-cover img{display:block;width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;object-fit:cover!important;aspect-ratio:8/5;border-radius:15px!important;box-shadow:none}
+.case-hero.editorial-cover figcaption{margin:9px 0 0;text-align:left;font-size:.82rem;color:#bcb1a7}
+.editorial-case-quick{margin:clamp(16px,3vw,30px) auto 0!important}
+.mobile-project-cover .mobile-cover-open img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+@media (max-width:720px){.case-hero.editorial-cover{margin-inline:auto;max-width:calc(100% - 36px)!important}.case-hero.editorial-cover img{border-radius:11px!important}.case-hero.editorial-cover figcaption{font-size:.73rem}.showcase-image{border-radius:12px!important}.showcase-tabs button>img{display:none!important}.showcase-tabs button{min-height:66px!important}.showcase-visual figcaption{font-size:.67rem!important}.showcase-copy{padding-top:0!important}}
+.showcase-copy .showcase-link span{display:inline-flex;align-items:center}
+.showcase-copy .showcase-link span svg{display:block}
+/* Give the cover more space and keep the labels stacked instead of crowding long titles. */
+@media (min-width:801px){
+ .project-showcase{grid-template-columns:minmax(0,.82fr) minmax(0,1fr)!important}
+ .showcase-tab-copy{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+ .showcase-tab-copy strong{font-size:clamp(1.7rem,3.1vw,3rem)!important}
+ .showcase-tab-copy small{max-width:36ch}
+}
